@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZS Lending Network | Powered by NEXA Mortgage, LLC (NMLS #1660690)</title>
+  <meta name="description" content="ZS Lending Network, powered by NEXA Mortgage, LLC (NMLS #1660690) — Connecting You to the Right Mortgage. Home Purchase, Refinance, HELOC, DSCR Investor Financing, and Interactive Mortgage Calculators across New Jersey. NMLS #2519090." />
+  
+  <!-- Browser Tab Favicon -->
+  <link rel="icon" type="image/png" href="ZS_LENDING_icon_transparent_square.png" />
+
+  <style>
+    :root {
+      /* Extracted directly from ZS Lending Network Logo */
+      --brand-blue-dark: #082449;
+      --brand-blue: #0D3B75;
+      --brand-blue-mid: #1659A8;
+      --brand-blue-soft: #EBF3FC;
+
+      --brand-green-dark: #0D5C25;
+      --brand-green: #168A38;
+      --brand-green-bright: #22A847;
+      --brand-green-soft: #EAF7EE;
+
+      --bg: #F7F9FC;
+      --surface: #FFFFFF;
+      --text-main: #182230;
+      --text-muted: #4A5568;
+      --border: #DCE4EE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Top Navigation */
+    header {
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 10px 0;
+      box-shadow: 0 2px 10px rgba(8, 36, 73, 0.05);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo-img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+    }
+
+    .wm-blue {
+      color: var(--brand-blue);
+    }
+
+    .wm-green {
+      color: var(--brand-green);
+    }
+
+    .brand-dba-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-green);
+    }
+
+    .nav-phone {
+      color: var(--brand-blue) !important;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-green) 100%);
+      color: #ffffff !important;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 0.86rem !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 8px rgba(13, 59, 117, 0.2);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    /* Wide Residential House Hero Backdrop With Brand Blue-to-Emerald Overlay */
+    .hero {
+      background-color: var(--brand-blue-dark);
+      background-image:
+        linear-gradient(125deg, rgba(8, 36, 73, 0.88) 0%, rgba(13, 59, 117, 0.80) 55%, rgba(13, 92, 37, 0.82) 100%),
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80");
+      background-size: cover;
+      background-position: center 45%;
+      background-repeat: no-repeat;
+      color: #ffffff;
+      padding: 84px 0 78px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(8, 36, 73, 0.55);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.8vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-title-blue {
+      color: #93C5FD;
+    }
+
+    .hero-title-green {
+      color: #6EE7B7;
+    }
+
+    .hero-dba-line {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-slogan-wrap {
+      margin-bottom: 22px;
+    }
+
+    .hero-slogan {
+      display: inline-block;
+      font-size: clamp(1.08rem, 2.1vw, 1.32rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      background: linear-gradient(90deg, rgba(13, 59, 117, 0.72) 0%, rgba(22, 138, 56, 0.62) 100%);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(110, 231, 183, 0.65);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+      padding: 8px 24px;
+      border-radius: 999px;
+      letter-spacing: 0.015em;
+    }
+
+    .slogan-dash {
+      color: #6EE7B7;
+      font-weight: 800;
+    }
+
+    .slogan-highlight {
+      color: #A7F3D0;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      max-width: 650px;
+      margin: 0 auto 32px;
+      color: #F1F5F9;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-green);
+      color: #ffffff;
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 2px solid var(--brand-green);
+      transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-green-bright);
+      border-color: var(--brand-green-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: rgba(8, 36, 73, 0.55);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .portal-note {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+
+    /* Branded Logo Watermark Theme Across Sections */
+    .section-logo-themed {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-logo-themed::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("ZS_LENDING_icon_transparent_square.png");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(560px, 82vw);
+      opacity: 0.065;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .section-logo-themed .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 40px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-green);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.78rem;
+      color: var(--brand-blue-dark);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    /* Loan Programs Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--brand-blue);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 2px 10px rgba(8, 36, 73, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(8, 36, 73, 0.08);
+    }
+
+    .card.card-green-accent {
+      border-top-color: var(--brand-green);
+    }
+
+    .card-tag {
+      display: inline-block;
+      background-color: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .card-green-accent .card-tag {
+      background-color: var(--brand-green-soft);
+      color: var(--brand-green-dark);
+    }
+
+    .card h3 {
+      color: var(--brand-blue-dark);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--brand-green);
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      color: var(--brand-green-dark);
+      text-decoration: underline;
+    }
+
+    /* Specialty HELOC & DSCR Callout Banner */
+    .specialty-banner {
+      background: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(234, 247, 238, 0.95) 100%);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--brand-green);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 2px 10px rgba(8, 36, 73, 0.04);
+    }
+
+    .specialty-banner h3 {
+      color: var(--brand-blue-dark);
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .specialty-banner p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 620px;
+    }
+
+    .btn-green-solid {
+      background-color: var(--brand-green);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-green-solid:hover {
+      background-color: var(--brand-green-dark);
+    }
+
+    /* 5-Tab Interactive Mortgage Calculator Suite */
+    .calc-shell {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(8, 36, 73, 0.06);
+      overflow: hidden;
+    }
+
+    .calc-tabs {
+      display: flex;
+      background-color: var(--brand-blue-soft);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .calc-tab-btn {
+      flex: 1;
+      min-width: 148px;
+      padding: 14px 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .calc-tab-btn:hover {
+      color: var(--brand-blue);
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .calc-tab-btn.active {
+      background-color: var(--surface);
+      color: var(--brand-blue-dark);
+      border-bottom-color: var(--brand-green);
+    }
+
+    .calc-panel {
+      display: none;
+      padding: 32px;
+    }
+
+    .calc-panel.active {
+      display: block;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .input-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-group label span {
+      color: var(--brand-green);
+      font-weight: 700;
+    }
+
+    .calc-input,
+    .calc-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background-color: var(--bg);
+      transition: border-color 0.15s ease;
+    }
+
+    .calc-input:focus,
+    .calc-select:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+      background-color: var(--surface);
+    }
+
+    .calc-range {
+      width: 100%;
+      accent-color: var(--brand-green);
+      cursor: pointer;
+    }
+
+    .calc-results-card {
+      background: linear-gradient(145deg, var(--brand-blue-dark) 0%, var(--brand-blue) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 8px 22px rgba(8, 36, 73, 0.14);
+    }
+
+    .result-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #86EFAC;
+      margin-bottom: 4px;
+    }
+
+    .result-big {
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .result-big small {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+
+    .breakdown-bar {
+      height: 10px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 18px;
+    }
+
+    .bar-pi {
+      background-color: #22A847;
+      transition: width 0.25s ease;
+    }
+
+    .bar-tax {
+      background-color: #60A5FA;
+      transition: width 0.25s ease;
+    }
+
+    .bar-ins {
+      background-color: #FBBF24;
+      transition: width 0.25s ease;
+    }
+
+    .bar-pmi {
+      background-color: #F472B6;
+      transition: width 0.25s ease;
+    }
+
+    .result-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.88rem;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #E2E8F0;
+    }
+
+    .result-row strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .dot-legend {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .dscr-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: rgba(110, 231, 183, 0.2);
+      color: #86EFAC;
+      margin-bottom: 14px;
+    }
+
+    .calc-cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: var(--brand-green);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .calc-cta-btn:hover {
+      background-color: var(--brand-green-bright);
+    }
+
+    .calc-footnote {
+      padding: 12px 32px;
+      background-color: rgba(247, 249, 252, 0.92);
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Loan Process + Document Checklist Section */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .process-step {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 20px;
+      position: relative;
+      box-shadow: 0 2px 10px rgba(8, 36, 73, 0.03);
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background-color: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      margin-bottom: 10px;
+    }
+
+    .process-step:nth-child(even) .step-badge {
+      background-color: var(--brand-green-soft);
+      color: var(--brand-green-dark);
+    }
+
+    .process-step h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      margin-bottom: 6px;
+    }
+
+    .process-step p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Interactive Borrower Document Checklist Box */
+    .checklist-box {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px 32px;
+      box-shadow: 0 4px 16px rgba(8, 36, 73, 0.04);
+    }
+
+    .checklist-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checklist-top h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--brand-blue-dark);
+    }
+
+    .checklist-top p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .doc-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .doc-tab {
+      padding: 8px 15px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .doc-tab:hover {
+      border-color: var(--brand-blue);
+    }
+
+    .doc-tab.active {
+      background-color: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .doc-list {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .doc-list.active {
+      display: grid;
+    }
+
+    .doc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.89rem;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .doc-item:hover {
+      border-color: var(--brand-green);
+      background-color: var(--brand-green-soft);
+    }
+
+    .doc-item input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--brand-green);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .doc-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Loan Officer Spotlight with Portrait */
+    .lo-box {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 38px;
+      box-shadow: 0 4px 16px rgba(8, 36, 73, 0.05);
+    }
+
+    .lo-profile-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+    }
+
+    .lo-photo-wrap {
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .lo-photo {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      background-color: var(--brand-blue-soft);
+      border: 4px solid var(--surface);
+      box-shadow: 0 0 0 3px var(--brand-green), 0 8px 20px rgba(8, 36, 73, 0.12);
+      display: block;
+    }
+
+    .lo-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lo-top {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lo-top h2 {
+      color: var(--brand-blue-dark);
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .lo-meta {
+      color: var(--brand-green);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 2px;
+    }
+
+    .lo-dba-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .lo-bio {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .contact-pill {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 7px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--brand-blue-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .contact-pill:hover {
+      border-color: var(--brand-green);
+      color: var(--brand-green-dark);
+      background-color: var(--brand-green-soft);
+    }
+
+    .btn-appt-pill {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 7px;
+      background-color: var(--brand-blue);
+      border: 1px solid var(--brand-blue);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-appt-pill:hover {
+      background-color: var(--brand-green);
+      border-color: var(--brand-green);
+    }
+
+    /* Social Links Row */
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--brand-blue);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 6px;
+      background: var(--brand-blue-soft);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .social-link:hover {
+      background: var(--brand-green-soft);
+      color: var(--brand-green-dark);
+      border-color: var(--brand-green);
+    }
+
+    /* NEXA & NJ Compliance Footer */
+    footer {
+      background-color: #EDF2F7;
+      border-top: 3px solid var(--brand-blue);
+      padding: 44px 0 52px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .footer-brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      height: 50px;
+      width: auto;
+    }
+
+    .footer-brand-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .footer-dba-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .footer-slogan-badge {
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      font-size: 0.94rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    footer a {
+      color: var(--brand-blue);
+      text-decoration: underline;
+    }
+
+    .ehl-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+    }
+
+    .ehl-icon {
+      width: 28px;
+      height: 28px;
+      fill: var(--brand-blue);
+      flex-shrink: 0;
+    }
+
+    /* Mobile Sticky Call / Text / Apply Bar */
+    .mobile-sticky-bar {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .brand-logo-img {
+        height: 42px;
+      }
+      .brand-wordmark {
+        font-size: 1rem;
+      }
+      .brand-dba-sub {
+        font-size: 0.64rem;
+      }
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-panel {
+        padding: 22px 18px;
+      }
+      .calc-inputs {
+        grid-template-columns: 1fr;
+      }
+      .checklist-box {
+        padding: 22px 18px;
+      }
+      .lo-box {
+        padding: 26px 22px;
+      }
+      .lo-profile-grid {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .contact-links,
+      .social-row {
+        justify-content: center;
+      }
+      .footer-brand-bar,
+      .footer-brand-left {
+        justify-content: center;
+        text-align: center;
+      }
+      footer {
+        padding-bottom: 92px;
+      }
+      .mobile-sticky-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.35fr;
+        gap: 8px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--border);
+        padding: 10px 14px;
+        z-index: 200;
+        box-shadow: 0 -4px 16px rgba(8, 36, 73, 0.08);
+      }
+      .mob-btn {
+        text-align: center;
+        padding: 10px 8px;
+        border-radius: 7px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .mob-call,
+      .mob-text {
+        background-color: var(--brand-blue-soft);
+        color: var(--brand-blue-dark);
+        border: 1px solid var(--border);
+      }
+      .mob-apply {
+        background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-green) 100%);
+        color: #ffffff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand-logo-wrap" aria-label="ZS Lending Network Home">
+        <img src="ZS_LENDING_icon_transparent_square.png" alt="ZS Lending Network Logo" class="brand-logo-img" />
+        <div>
+          <div class="brand-wordmark"><span class="wm-blue">ZS Lending</span> <span class="wm-green">Network</span></div>
+          <span class="brand-dba-sub">Powered by NEXA Mortgage, LLC (NMLS #1660690)</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#loan-options">Loan Options</a>
+        <a href="#calculator">Calculators</a>
+        <a href="#process">Loan Process</a>
+        <a href="#about">About</a>
+        <a href="tel:6095531624" class="nav-phone">(609) 553-1624</a>
+        <a href="https://app.bevri.ai/apply/2519090" target="_blank" rel="noopener noreferrer" class="nav-cta">Apply Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Wide Residential House Hero Backdrop With Brand Blue-to-Emerald Overlay -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">Serving All of New Jersey</div>
+      <h1><span class="hero-title-blue">ZS Lending</span> <span class="hero-title-green">Network</span></h1>
+      <div class="hero-dba-line">Powered by NEXA Mortgage, LLC (NMLS #1660690)</div>
+      <div class="hero-slogan-wrap">
+        <span class="hero-slogan"><span class="slogan-dash">&mdash;</span> Connecting You to the <span class="slogan-highlight">Right Mortgage</span> <span class="slogan-dash">&mdash;</span></span>
+      </div>
+      <p>
+        Every homeownership journey is unique. Explore our diverse mortgage solutions designed to fit your needs, goals, and financial future.
+      </p>
+      <div class="cta-group">
+        <a href="https://app.bevri.ai/apply/2519090" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Start Your Application
+        </a>
+        <a href="https://calendar.app.google/dUt3VYmURgAULBQE8" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          Book a Consultation
+        </a>
+      </div>
+      <div class="portal-note">
+        Clicking "Start Your Application" directs you to NEXA Mortgage, LLC's secure application portal.
+      </div>
+    </div>
+  </section>
+
+  <!-- Loan Programs Section (With ZS Logo Watermark Background) -->
+  <section id="loan-options" class="section section-logo-themed">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">New Jersey Mortgage Solutions</span>
+        <h2 class="section-title">Tailored Financing for Every Stage</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <span class="card-tag">Homebuyers</span>
+            <h3>Conventional Loans</h3>
+            <p>
+              Competitive fixed- and adjustable-rate financing for primary residences, second homes, and investment properties across New Jersey, with down payments starting as low as 3% for eligible first-time buyers.
+            </p>
+          </div>
+          <a href="https://app.bevri.ai/apply/2519090" target="_blank" rel="noopener noreferrer" class="card-link">Check Conventional Options &rarr;</a>
+        </div>
+
+        <div class="card card-green-accent">
+          <div>
+            <span class="card-tag">Flexible Qualification</span>
+            <h3>FHA &amp; VA Loans</h3>
+            <p>
+              Government-backed financing featuring 3.5% down payment options with FHA and $0 down payment benefits with no monthly mortgage insurance for eligible veterans and active-duty military with VA loans.
+            </p>
+          </div>
+          <a href="https://app.bevri.ai/apply/2519090" target="_blank" rel="noopener noreferrer" class="card-link">Start Pre-Approval &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-tag">Homeowners</span>
+            <h3>Refinancing</h3>
+            <p>
+              Restructure your existing mortgage to lower your monthly payment, shorten your loan term, or convert built-up New Jersey home equity into cash for renovations and debt consolidation.
+            </p>
+          </div>
+          <a href="https://app.bevri.ai/apply/2519090" target="_blank" rel="noopener noreferrer" class="card-link">Explore Refinance Options &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Dedicated HELOC & DSCR Callout -->
+      <div id="heloc-dscr" class="specialty-banner">
+        <div>
+          <h3>HELOC &amp; DSCR Investor Financing</h3>
+          <p>
+            Looking to tap into your home equity with a flexible credit line (HELOC) or qualify for a New Jersey rental property using property cash flow rather than personal tax returns (DSCR)? Request a tailored scenario review.
+          </p>
+        </div>
+        <a href="https://loans.nexalending.com/account/heloc/register?referrer=0015e07e-fee7-4ef4-81fc-b845d2596e65" target="_blank" rel="noopener noreferrer" class="btn-green-solid">
+          Explore HELOC &amp; DSCR Options &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Tab Interactive New Jersey Mortgage Calculator Suite (With ZS Logo Watermark Background) -->
+  <section id="calculator" class="section section-logo-themed" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Interactive Planning Tools</span>
+        <h2 class="section-title">New Jersey Mortgage Calculators</h2>
+        <p class="section-sub">Estimate monthly payments, buying power, refinance savings, investor DSCR cash flow, or payoff velocity.</p>
+      </div>
+
+      <div class="calc-shell">
+        <div class="calc-tabs" role="tablist">
+          <button type="button" class="calc-tab-btn active" onclick="switchCalcTab('payment', this)">Monthly Payment</button>
+          <button type="button" class="calc-tab-btn" onclick="switchCalcTab('afford', this)">Affordability</button>
+          <button type="button" class="calc-tab-btn" onclick="switchCalcTab('refi', this)">Refinance Savings</button>
+          <button type="button" class="calc-tab-btn" onclick="switchCalcTab('dscr', this)">DSCR Investor</button>
+          <button type="button" class="calc-tab-btn" onclick="switchCalcTab('velocity', this)">Extra Payment</button>
+        </div>
+
+        <!-- Tab 1: Monthly Payment Calculator -->
+        <div id="panel-payment" class="calc-panel active">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="input-group full-width">
+                <label for="pmt-price">Home Price <span id="pmt-price-lbl">$450,000</span></label>
+                <input type="range" id="pmt-price-range" class="calc-range" min="100000" max="1500000" step="5000" value="450000" oninput="syncPmtPrice(this.value)" />
+                <input type="number" id="pmt-price" class="calc-input" value="450000" min="50000" step="5000" oninput="calcPayment()" />
+              </div>
+
+              <div class="input-group">
+                <label for="pmt-down">Down Payment ($) <span id="pmt-down-pct">10%</span></label>
+                <input type="number" id="pmt-down" class="calc-input" value="45000" min="0" step="1000" oninput="calcPayment()" />
+              </div>
+
+              <div class="input-group">
+                <label for="pmt-rate">Interest Rate (%)</label>
+                <input type="number" id="pmt-rate" class="calc-input" value="6.50" min="1" max="15" step="0.125" oninput="calcPayment()" />
+              </div>
+
+              <div class="input-group">
+                <label for="pmt-term">Loan Term</label>
+                <select id="pmt-term" class="calc-select" onchange="calcPayment()">
+                  <option value="30" selected>30-Year Fixed</option>
+                  <option value="20">20-Year Fixed</option>
+                  <option value="15">15-Year Fixed</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="pmt-tax">NJ Property Tax ($/yr)</label>
+                <input type="number" id="pmt-tax" class="calc-input" value="9900" min="0" step="200" oninput="calcPayment()" />
+              </div>
+
+              <div class="input-group">
+                <label for="pmt-ins">Home Insurance ($/yr)</label>
+                <input type="number" id="pmt-ins" class="calc-input" value="1500" min="0" step="100" oninput="calcPayment()" />
+              </div>
+
+              <div class="input-group">
+                <label for="pmt-pmi-rate">PMI Rate (%/yr) <span id="pmt-pmi-status">Active (&lt;20% down)</span></label>
+                <input type="number" id="pmt-pmi-rate" class="calc-input" value="0.55" min="0" max="3" step="0.05" oninput="calcPayment()" />
+              </div>
+            </div>
+
+            <div class="calc-results-card">
+              <div class="result-kicker">Estimated Monthly Payment</div>
+              <div class="result-big" id="res-total-pmt">$3,696<small>/mo</small></div>
+
+              <div class="breakdown-bar">
+                <div class="bar-pi" id="bar-pi" style="width: 69%;"></div>
+                <div class="bar-tax" id="bar-tax" style="width: 22%;"></div>
+                <div class="bar-ins" id="bar-ins" style="width: 4%;"></div>
+                <div class="bar-pmi" id="bar-pmi" style="width: 5%;"></div>
+              </div>
+
+              <div class="result-rows">
+                <div class="result-row">
+                  <span><span class="dot-legend" style="background:#22A847;"></span>Principal &amp; Interest</span>
+                  <strong id="res-pi">$2,560</strong>
+                </div>
+                <div class="result-row">
+                  <span><span class="dot-legend" style="background:#60A5FA;"></span>NJ Property Tax</span>
+                  <strong id="res-tax">$825</strong>
+                </div>
+                <div class="result-row">
+                  <span><span class="dot-legend" style="background:#FBBF24;"></span>Homeowners Insurance</span>
+                  <strong id="res-ins">$125</strong>
+                </div>
+                <div class="result-row">
+                  <span><span class="dot-legend" style="background:#F472B6;"></span>Est. Monthly PMI</span>
+                  <strong id="res-pmi">$186</strong>
+                </div>
+                <div class="result-row">
+                  <span>Estimated Loan Amount</span>
+                  <strong id="res-loan-amt">$405,000</strong>
+                </div>
+              </div>
+
+              <a href="https://app.bevri.ai/apply/2519090" target="_blank" rel="noopener noreferrer" class="calc-cta-btn">
+                Get Personalized Rate &amp; Pre-Approval &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Home Affordability Calculator -->
+        <div id="panel-afford" class="calc-panel">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="input-group">
+                <label for="aff-income">Annual Household Income ($)</label>
+                <input type="number" id="aff-income" class="calc-input" value="135000" min="20000" step="5000" oninput="calcAffordability()" />
+              </div>
+
+              <div class="input-group">
+                <label for="aff-debt">Monthly Debt Payments ($)</label>
+                <input type="number" id="aff-debt" class="calc-input" value="450" min="0" step="50" oninput="calcAffordability()" />
+              </div>
+
+              <div class="input-group">
+                <label for="aff-down">Available Down Payment ($)</label>
+                <input type="number" id="aff-down" class="calc-input" value="50000" min="0" step="2500" oninput="calcAffordability()" />
+              </div>
+
+              <div class="input-group">
+                <label for="aff-rate">Estimated Interest Rate (%)</label>
+                <input type="number" id="aff-rate" class="calc-input" value="6.50" min="1" max="15" step="0.125" oninput="calcAffordability()" />
+              </div>
+            </div>
+
+            <div class="calc-results-card">
+              <div class="result-kicker">Estimated Home Price Range</div>
+              <div class="result-big" id="res-aff-home">$478,000</div>
+
+              <div class="result-rows">
+                <div class="result-row">
+                  <span>Est. Max Loan Amount</span>
+                  <strong id="res-aff-loan">$428,000</strong>
+                </div>
+                <div class="result-row">
+                  <span>Est. Monthly Housing Budget</span>
+                  <strong id="res-aff-pmt">$3,600/mo</strong>
+                </div>
+                <div class="result-row">
+                  <span>Guideline Back-End DTI</span>
+                  <strong>36% Conservative</strong>
+                </div>
+              </div>
+
+              <a href="https://app.bevri.ai/apply/2519090" target="_blank" rel="noopener noreferrer" class="calc-cta-btn">
+                Check Exact Buying Power &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Refinance Savings Calculator -->
+        <div id="panel-refi" class="calc-panel">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="input-group">
+                <label for="refi-bal">Current Loan Balance ($)</label>
+                <input type="number" id="refi-bal" class="calc-input" value="380000" min="25000" step="5000" oninput="calcRefi()" />
+              </div>
+
+              <div class="input-group">
+                <label for="refi-cur-rate">Current Interest Rate (%)</label>
+                <input type="number" id="refi-cur-rate" class="calc-input" value="7.50" min="1" max="15" step="0.125" oninput="calcRefi()" />
+              </div>
+
+              <div class="input-group">
+                <label for="refi-new-rate">Target New Rate (%)</label>
+                <input type="number" id="refi-new-rate" class="calc-input" value="6.125" min="1" max="15" step="0.125" oninput="calcRefi()" />
+              </div>
+
+              <div class="input-group">
+                <label for="refi-term">New Loan Term</label>
+                <select id="refi-term" class="calc-select" onchange="calcRefi()">
+                  <option value="30" selected>30-Year Fixed</option>
+                  <option value="20">20-Year Fixed</option>
+                  <option value="15">15-Year Fixed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-results-card">
+              <div class="result-kicker">Estimated Monthly P&amp;I Savings</div>
+              <div class="result-big" id="res-refi-save">$348<small>/mo</small></div>
+
+              <div class="result-rows">
+                <div class="result-row">
+                  <span>Current Est. P&amp;I Payment</span>
+                  <strong id="res-refi-old">$2,657/mo</strong>
+                </div>
+                <div class="result-row">
+                  <span>New Est. P&amp;I Payment</span>
+                  <strong id="res-refi-new">$2,309/mo</strong>
+                </div>
+                <div class="result-row">
+                  <span>Estimated 5-Year Savings</span>
+                  <strong id="res-refi-5yr">$20,880</strong>
+                </div>
+              </div>
+
+              <a href="https://calendar.app.google/dUt3VYmURgAULBQE8" target="_blank" rel="noopener noreferrer" class="calc-cta-btn">
+                Request Custom Refinance Review &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: DSCR Investor Cash-Flow Calculator -->
+        <div id="panel-dscr" class="calc-panel">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="input-group">
+                <label for="dscr-rent">Gross Monthly Rent ($)</label>
+                <input type="number" id="dscr-rent" class="calc-input" value="3600" min="500" step="100" oninput="calcDSCR()" />
+              </div>
+
+              <div class="input-group">
+                <label for="dscr-price">Property Value / Price ($)</label>
+                <input type="number" id="dscr-price" class="calc-input" value="420000" min="50000" step="5000" oninput="calcDSCR()" />
+              </div>
+
+              <div class="input-group">
+                <label for="dscr-down-pct">Down Payment (%)</label>
+                <input type="number" id="dscr-down-pct" class="calc-input" value="25" min="15" max="50" step="5" oninput="calcDSCR()" />
+              </div>
+
+              <div class="input-group">
+                <label for="dscr-rate">Est. DSCR Rate (%)</label>
+                <input type="number" id="dscr-rate" class="calc-input" value="7.25" min="1" max="15" step="0.125" oninput="calcDSCR()" />
+              </div>
+
+              <div class="input-group">
+                <label for="dscr-tax-yr">Annual Property Tax ($/yr)</label>
+                <input type="number" id="dscr-tax-yr" class="calc-input" value="8400" min="0" step="200" oninput="calcDSCR()" />
+              </div>
+
+              <div class="input-group">
+                <label for="dscr-ins-yr">Annual Insurance &amp; HOA ($/yr)</label>
+                <input type="number" id="dscr-ins-yr" class="calc-input" value="1800" min="0" step="100" oninput="calcDSCR()" />
+              </div>
+            </div>
+
+            <div class="calc-results-card">
+              <div class="result-kicker">Estimated DSCR Ratio</div>
+              <div class="result-big" id="res-dscr-ratio">1.20x</div>
+              <div class="dscr-pill" id="res-dscr-badge">Strong Cash-Flow Coverage (&ge; 1.15x)</div>
+
+              <div class="result-rows">
+                <div class="result-row">
+                  <span>Est. Monthly PITIA</span>
+                  <strong id="res-dscr-pitia">$2,999/mo</strong>
+                </div>
+                <div class="result-row">
+                  <span>Est. Net Monthly Cash Flow</span>
+                  <strong id="res-dscr-cf">+$601/mo</strong>
+                </div>
+                <div class="result-row">
+                  <span>Est. DSCR Loan Amount</span>
+                  <strong id="res-dscr-loan">$315,000</strong>
+                </div>
+              </div>
+
+              <a href="https://loans.nexalending.com/account/heloc/register?referrer=0015e07e-fee7-4ef4-81fc-b845d2596e65" target="_blank" rel="noopener noreferrer" class="calc-cta-btn">
+                Submit DSCR Investor Scenario &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Extra Payment / Mortgage Velocity Calculator -->
+        <div id="panel-velocity" class="calc-panel">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="input-group">
+                <label for="vel-loan">Mortgage Balance ($)</label>
+                <input type="number" id="vel-loan" class="calc-input" value="400000" min="25000" step="5000" oninput="calcVelocity()" />
+              </div>
+
+              <div class="input-group">
+                <label for="vel-rate">Interest Rate (%)</label>
+                <input type="number" id="vel-rate" class="calc-input" value="6.50" min="1" max="15" step="0.125" oninput="calcVelocity()" />
+              </div>
+
+              <div class="input-group">
+                <label for="vel-term">Remaining Term (Years)</label>
+                <select id="vel-term" class="calc-select" onchange="calcVelocity()">
+                  <option value="30" selected>30 Years</option>
+                  <option value="25">25 Years</option>
+                  <option value="20">20 Years</option>
+                  <option value="15">15 Years</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="vel-extra">Extra Monthly Principal ($/mo)</label>
+                <input type="number" id="vel-extra" class="calc-input" value="300" min="0" step="50" oninput="calcVelocity()" />
+              </div>
+            </div>
+
+            <div class="calc-results-card">
+              <div class="result-kicker">Estimated Lifetime Interest Saved</div>
+              <div class="result-big" id="res-vel-saved">$124,850</div>
+
+              <div class="result-rows">
+                <div class="result-row">
+                  <span>Time Shaved Off Mortgage</span>
+                  <strong id="res-vel-time">6 yrs, 4 mos</strong>
+                </div>
+                <div class="result-row">
+                  <span>Standard Monthly P&amp;I</span>
+                  <strong id="res-vel-std">$2,528/mo</strong>
+                </div>
+                <div class="result-row">
+                  <span>Accelerated Total Payment</span>
+                  <strong id="res-vel-acc">$2,828/mo</strong>
+                </div>
+              </div>
+
+              <a href="https://calendar.app.google/dUt3VYmURgAULBQE8" target="_blank" rel="noopener noreferrer" class="calc-cta-btn">
+                Review Payoff &amp; Equity Strategy &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-footnote">
+          <strong>Calculator Notice:</strong> Figures shown are estimates for educational illustration only and do not represent a rate lock, loan approval, or commitment to lend. Actual payments depend on credit profile, loan program, New Jersey municipal tax rates, and underwriting guidelines.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 4-Step Loan Process + Document Checklist (With ZS Logo Watermark Background) -->
+  <section id="process" class="section section-logo-themed" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Transparent From Day One</span>
+        <h2 class="section-title">How Your Mortgage Process Works</h2>
+        <p class="section-sub">A clear four-step roadmap from initial conversation to New Jersey closing table.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-badge">Step 01</span>
+          <h3>Strategy &amp; Goals</h3>
+          <p>Review your target monthly payment, down payment options, and timeline in a quick 1-on-1 call or online profile.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-badge">Step 02</span>
+          <h3>Verified Pre-Approval</h3>
+          <p>Receive a strong, underwriter-backed pre-approval letter so your offer stands out with New Jersey sellers and agents.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-badge">Step 03</span>
+          <h3>Wholesale Rate Shop</h3>
+          <p>Compare loan structures across NEXA Mortgage's wholesale lender network to match your scenario with competitive terms.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-badge">Step 04</span>
+          <h3>Clear-to-Close</h3>
+          <p>Proactive milestone updates through appraisal, title, and underwriting so you close smoothly and on schedule.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Document Checklist -->
+      <div class="checklist-box">
+        <div class="checklist-top">
+          <div>
+            <h3>Pre-Approval Document Checklist</h3>
+            <p>Select your borrower profile below and check off items as you gather them.</p>
+          </div>
+          <div class="doc-tabs" role="tablist">
+            <button type="button" class="doc-tab active" onclick="switchDocTab('w2', this)">W-2 Employee</button>
+            <button type="button" class="doc-tab" onclick="switchDocTab('self', this)">Self-Employed / 1099</button>
+            <button type="button" class="doc-tab" onclick="switchDocTab('investor', this)">DSCR Investor</button>
+          </div>
+        </div>
+
+        <!-- W-2 Checklist -->
+        <div id="docs-w2" class="doc-list active">
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Government-issued Photo ID (Driver's License or Passport)</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Most recent 30 days of pay stubs</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Last 2 years of W-2 forms</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Last 2 years of federal tax returns (all pages)</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Most recent 2 months of bank / asset statements</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Current mortgage statement &amp; homeowners insurance (if refinancing)</span></label>
+        </div>
+
+        <!-- Self-Employed Checklist -->
+        <div id="docs-self" class="doc-list">
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Government-issued Photo ID (Driver's License or Passport)</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Last 2 years of personal federal tax returns (1040s)</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Last 2 years of business tax returns (1120, 1120S, or 1065) &amp; K-1s</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Year-to-date Profit &amp; Loss (P&amp;L) statement</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Most recent 2 months of personal &amp; business bank statements</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>CPA letter or business license confirming 2+ years operation</span></label>
+        </div>
+
+        <!-- DSCR Investor Checklist -->
+        <div id="docs-investor" class="doc-list">
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Government-issued Photo ID &amp; Entity Docs (LLC Operating Agreement / EIN)</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Executed lease agreement(s) or market rent schedule (Form 1007)</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Most recent 2 months of bank statements for down payment &amp; reserves</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Purchase contract (for acquisitions) or current mortgage payoff (for refi)</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>Property insurance quote &amp; annual New Jersey property tax bill</span></label>
+          <label class="doc-item" onclick="toggleDocCheck(this)"><input type="checkbox" /><span>No personal tax returns or W-2s required for standard DSCR qualification</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loan Officer Spotlight Section (With ZS Logo Watermark Background) -->
+  <section id="about" class="section section-logo-themed" style="padding-top: 0;">
+    <div class="container">
+      <div class="lo-box">
+        <div class="lo-profile-grid">
+          <div class="lo-photo-wrap">
+            <img src="20261209174618157.jpg" alt="Md Wali Ullah — Mortgage Loan Originator at ZS Lending Network" class="lo-photo" />
+          </div>
+
+          <div class="lo-content">
+            <div class="lo-top">
+              <div>
+                <h2>Md Wali Ullah</h2>
+                <div class="lo-meta">Mortgage Loan Originator | NMLS #2519090 | ZS Lending Network</div>
+                <div class="lo-dba-sub">Powered by NEXA Mortgage, LLC (NMLS #1660690)</div>
+              </div>
+            </div>
+
+            <p class="lo-bio">
+              Navigating the mortgage process doesn't have to be complicated. I help borrowers explore financing options, understand their choices, and find mortgage solutions aligned with their financial goals.
+            </p>
+
+            <div class="contact-links">
+              <a class="contact-pill" href="tel:6095531624">Call / Text: (609) 553-1624</a>
+              <a class="contact-pill" href="mailto:md.ullah@zslendingnetwork.com">Email: md.ullah@zslendingnetwork.com</a>
+              <a class="btn-appt-pill" href="https://calendar.app.google/dUt3VYmURgAULBQE8" target="_blank" rel="noopener noreferrer">
+                Schedule Appointment &rarr;
+              </a>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="social-row">
+              <span>Connect:</span>
+              <a href="https://www.facebook.com/mortgageloanofficer/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                Facebook
+              </a>
+              <a href="https://www.linkedin.com/in/mdwullah/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXA & New Jersey Compliance Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand-bar">
+        <div class="footer-brand-left">
+          <img src="ZS_LENDING_icon_transparent_square.png" alt="ZS Lending Network Logo" class="footer-logo" />
+          <div>
+            <span class="footer-brand-name"><span class="wm-blue">ZS Lending</span> <span class="wm-green">Network</span></span>
+            <span class="footer-dba-tag">Powered by NEXA Mortgage, LLC (NMLS #1660690)</span>
+          </div>
+        </div>
+        <span class="footer-slogan-badge">&mdash; Connecting You to the Right Mortgage &mdash;</span>
+      </div>
+
+      <div class="footer-grid">
+        <p>
+          <span class="footer-strong">Md Wali Ullah</span>, Mortgage Loan Originator, NMLS #2519090 &middot;
+          Branch NMLS #2718085 &middot; Corporate NMLS #1660690 &middot;
+          <a href="https://www.nmlsconsumeraccess.org" target="_blank" rel="noopener noreferrer">NMLS Consumer Access</a>
+        </p>
+
+        <p>
+          <span class="footer-strong">ZS Lending Network</span> is an Equal Housing Lender and an approved trade name / DBA of
+          <span class="footer-strong">NEXA Mortgage, LLC</span> dba NEXA Lending (NMLS #1660690).
+        </p>
+
+        <p>
+          <span class="footer-strong">New Jersey Branch Office:</span> 53 Frontage Road, First Floor, Office #127, Hampton, NJ 08827 | Phone: (609) 553-1624<br />
+          <span class="footer-strong">Corporate Headquarters:</span> 5559 S Sossaman Rd, Bldg #1, Ste #101, Mesa, AZ 85212 | Phone: (602) 344-9333
+        </p>
+
+        <p>
+          <span class="footer-strong">Licensing &amp; Fair Lending Notice:</span> Licensed by the New Jersey Department of Banking and Insurance. As prohibited by federal law, we do not discriminate on the basis of race, color, religion, national origin, sex, marital status, age, receipt of public assistance, or because you have, in good faith, exercised any right under the Consumer Credit Protection Act.
+        </p>
+
+        <p>
+          <span class="footer-strong">Disclaimer:</span> This site is not a commitment to lend. Programs, rates, and terms are subject to change without notice. All borrowers must qualify based on underwriting guidelines, credit approval, and property appraisal.
+        </p>
+
+        <div class="ehl-row">
+          <svg class="ehl-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3L2 11h3v9h14v-9h3L12 3zm-3 9h6v2H9v-2zm0 4h6v2H9v-2z"/>
+          </svg>
+          <span>Equal Housing Lender</span>
+        </div>
+
+        <p>
+          &copy; 2026 ZS Lending Network &middot; Powered by NEXA Mortgage, LLC (NMLS #1660690) &middot;
+          <a href="https://nexamortgage.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a> &middot;
+          <a href="https://nexamortgage.com/disclaimer/" target="_blank" rel="noopener noreferrer">Legal &amp; Licensing Disclaimer</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Call / Text / Apply Bar -->
+  <div class="mobile-sticky-bar" aria-label="Mobile Quick Actions">
+    <a href="tel:6095531624" class="mob-btn mob-call">Call</a>
+    <a href="sms:6095531624" class="mob-btn mob-text">Text</a>
+    <a href="https://app.bevri.ai/apply/2519090" target="_blank" rel="noopener noreferrer" class="mob-btn mob-apply">Apply Now</a>
+  </div>
+
+  <!-- Client-Side Calculators & Checklist Script -->
+  <script>
+    function fmtMoney(val) {
+      return "$" + Math.round(val).toLocaleString("en-US");
+    }
+
+    function switchCalcTab(tabName, btn) {
+      document.querySelectorAll(".calc-tab-btn").forEach(function (b) {
+        b.classList.remove("active");
+      });
+      document.querySelectorAll(".calc-panel").forEach(function (p) {
+        p.classList.remove("active");
+      });
+      btn.classList.add("active");
+      document.getElementById("panel-" + tabName).classList.add("active");
+    }
+
+    function switchDocTab(docType, btn) {
+      document.querySelectorAll(".doc-tab").forEach(function (b) {
+        b.classList.remove("active");
+      });
+      document.querySelectorAll(".doc-list").forEach(function (l) {
+        l.classList.remove("active");
+      });
+      btn.classList.add("active");
+      document.getElementById("docs-" + docType).classList.add("active");
+    }
+
+    function toggleDocCheck(labelEl) {
+      var cb = labelEl.querySelector("input[type='checkbox']");
+      setTimeout(function () {
+        if (cb.checked) {
+          labelEl.classList.add("checked");
+        } else {
+          labelEl.classList.remove("checked");
+        }
+      }, 0);
+    }
+
+    function monthlyPI(principal, annualRate, years) {
+      if (principal <= 0) return 0;
+      var r = (annualRate / 100) / 12;
+      var n = years * 12;
+      if (r === 0) return principal / n;
+      return principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    }
+
+    function syncPmtPrice(val) {
+      document.getElementById("pmt-price").value = val;
+      calcPayment();
+    }
+
+    function calcPayment() {
+      var price = Math.max(0, parseFloat(document.getElementById("pmt-price").value) || 0);
+      var down = Math.max(0, parseFloat(document.getElementById("pmt-down").value) || 0);
+      var rate = Math.max(0, parseFloat(document.getElementById("pmt-rate").value) || 0);
+      var term = parseInt(document.getElementById("pmt-term").value, 10) || 30;
+      var taxYr = Math.max(0, parseFloat(document.getElementById("pmt-tax").value) || 0);
+      var insYr = Math.max(0, parseFloat(document.getElementById("pmt-ins").value) || 0);
+      var pmiRate = Math.max(0, parseFloat(document.getElementById("pmt-pmi-rate").value) || 0);
+
+      document.getElementById("pmt-price-range").value = Math.min(1500000, Math.max(100000, price));
+      document.getElementById("pmt-price-lbl").textContent = fmtMoney(price);
+
+      var downPct = price > 0 ? Math.round((down / price) * 100) : 0;
+      document.getElementById("pmt-down-pct").textContent = downPct + "%";
+
+      var loan = Math.max(0, price - down);
+      var pi = monthlyPI(loan, rate, term);
+      var taxMo = taxYr / 12;
+      var insMo = insYr / 12;
+      var ltv = price > 0 ? loan / price : 0;
+      var hasPMI = ltv > 0.80001;
+      var pmiMo = hasPMI ? (loan * (pmiRate / 100)) / 12 : 0;
+
+      var pmiStatusEl = document.getElementById("pmt-pmi-status");
+      if (hasPMI) {
+        pmiStatusEl.textContent = "Applied (<20% down)";
+        pmiStatusEl.style.color = "var(--brand-green)";
+      } else {
+        pmiStatusEl.textContent = "$0 (>=20% down)";
+        pmiStatusEl.style.color = "var(--text-muted)";
+      }
+
+      var total = pi + taxMo + insMo + pmiMo;
+
+      document.getElementById("res-total-pmt").innerHTML = fmtMoney(total) + "<small>/mo</small>";
+      document.getElementById("res-pi").textContent = fmtMoney(pi);
+      document.getElementById("res-tax").textContent = fmtMoney(taxMo);
+      document.getElementById("res-ins").textContent = fmtMoney(insMo);
+      document.getElementById("res-pmi").textContent = fmtMoney(pmiMo);
+      document.getElementById("res-loan-amt").textContent = fmtMoney(loan);
+
+      if (total > 0) {
+        document.getElementById("bar-pi").style.width = ((pi / total) * 100).toFixed(1) + "%";
+        document.getElementById("bar-tax").style.width = ((taxMo / total) * 100).toFixed(1) + "%";
+        document.getElementById("bar-ins").style.width = ((insMo / total) * 100).toFixed(1) + "%";
+        document.getElementById("bar-pmi").style.width = ((pmiMo / total) * 100).toFixed(1) + "%";
+      }
+    }
+
+    function calcAffordability() {
+      var income = Math.max(0, parseFloat(document.getElementById("aff-income").value) || 0);
+      var debt = Math.max(0, parseFloat(document.getElementById("aff-debt").value) || 0);
+      var down = Math.max(0, parseFloat(document.getElementById("aff-down").value) || 0);
+      var rate = Math.max(0.1, parseFloat(document.getElementById("aff-rate").value) || 6.5);
+
+      var maxHousing = Math.max(0, (income / 12) * 0.36 - debt);
+      var availPI = maxHousing * 0.72;
+      var r = (rate / 100) / 12;
+      var n = 360;
+      var maxLoan = availPI * (Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n));
+      var estHome = Math.max(0, maxLoan + down);
+
+      document.getElementById("res-aff-home").textContent = fmtMoney(estHome);
+      document.getElementById("res-aff-loan").textContent = fmtMoney(maxLoan);
+      document.getElementById("res-aff-pmt").textContent = fmtMoney(maxHousing) + "/mo";
+    }
+
+    function calcRefi() {
+      var bal = Math.max(0, parseFloat(document.getElementById("refi-bal").value) || 0);
+      var oldRate = Math.max(0, parseFloat(document.getElementById("refi-cur-rate").value) || 0);
+      var newRate = Math.max(0, parseFloat(document.getElementById("refi-new-rate").value) || 0);
+      var term = parseInt(document.getElementById("refi-term").value, 10) || 30;
+
+      var oldPmt = monthlyPI(bal, oldRate, 30);
+      var newPmt = monthlyPI(bal, newRate, term);
+      var saveMo = Math.max(0, oldPmt - newPmt);
+
+      document.getElementById("res-refi-save").innerHTML = fmtMoney(saveMo) + "<small>/mo</small>";
+      document.getElementById("res-refi-old").textContent = fmtMoney(oldPmt) + "/mo";
+      document.getElementById("res-refi-new").textContent = fmtMoney(newPmt) + "/mo";
+      document.getElementById("res-refi-5yr").textContent = fmtMoney(saveMo * 60);
+    }
+
+    function calcDSCR() {
+      var rent = Math.max(0, parseFloat(document.getElementById("dscr-rent").value) || 0);
+      var price = Math.max(0, parseFloat(document.getElementById("dscr-price").value) || 0);
+      var downPct = Math.min(90, Math.max(0, parseFloat(document.getElementById("dscr-down-pct").value) || 0));
+      var rate = Math.max(0, parseFloat(document.getElementById("dscr-rate").value) || 0);
+      var taxYr = Math.max(0, parseFloat(document.getElementById("dscr-tax-yr").value) || 0);
+      var insYr = Math.max(0, parseFloat(document.getElementById("dscr-ins-yr").value) || 0);
+
+      var loan = price * (1 - downPct / 100);
+      var pi = monthlyPI(loan, rate, 30);
+      var pitia = pi + (taxYr / 12) + (insYr / 12);
+      var dscr = pitia > 0 ? (rent / pitia) : 0;
+      var cashFlow = rent - pitia;
+
+      document.getElementById("res-dscr-ratio").textContent = dscr.toFixed(2) + "x";
+      document.getElementById("res-dscr-pitia").textContent = fmtMoney(pitia) + "/mo";
+      document.getElementById("res-dscr-loan").textContent = fmtMoney(loan);
+
+      var cfSign = cashFlow >= 0 ? "+" : "-";
+      document.getElementById("res-dscr-cf").textContent = cfSign + fmtMoney(Math.abs(cashFlow)) + "/mo";
+
+      var badge = document.getElementById("res-dscr-badge");
+      if (dscr >= 1.15) {
+        badge.textContent = "Strong Cash-Flow Coverage (>= 1.15x)";
+      } else if (dscr >= 1.00) {
+        badge.textContent = "Positive Break-Even Coverage (1.00x - 1.14x)";
+      } else {
+        badge.textContent = "Below 1.00x Ratio (Specialty DSCR Tiers Available)";
+      }
+    }
+
+    function calcVelocity() {
+      var loan = Math.max(0, parseFloat(document.getElementById("vel-loan").value) || 0);
+      var rate = Math.max(0, parseFloat(document.getElementById("vel-rate").value) || 0);
+      var years = parseInt(document.getElementById("vel-term").value, 10) || 30;
+      var extra = Math.max(0, parseFloat(document.getElementById("vel-extra").value) || 0);
+
+      var stdPmt = monthlyPI(loan, rate, years);
+      var accPmt = stdPmt + extra;
+      var nStd = years * 12;
+      var stdTotalInterest = Math.max(0, (stdPmt * nStd) - loan);
+
+      var r = (rate / 100) / 12;
+      var bal = loan;
+      var months = 0;
+      var accTotalInterest = 0;
+
+      if (loan > 0 && accPmt > 0) {
+        while (bal > 0.01 && months < nStd) {
+          var interest = bal * r;
+          var principalPaid = accPmt - interest;
+          if (principalPaid <= 0) {
+            months = nStd;
+            break;
+          }
+          if (principalPaid > bal) {
+            accTotalInterest += interest;
+            bal = 0;
+          } else {
+            accTotalInterest += interest;
+            bal -= principalPaid;
+          }
+          months++;
+        }
+      }
+
+      var savedInterest = Math.max(0, stdTotalInterest - accTotalInterest);
+      var monthsSaved = Math.max(0, nStd - months);
+      var yrsSaved = Math.floor(monthsSaved / 12);
+      var mosRem = monthsSaved % 12;
+
+      document.getElementById("res-vel-saved").textContent = fmtMoney(savedInterest);
+      document.getElementById("res-vel-time").textContent = yrsSaved + " yrs, " + mosRem + " mos";
+      document.getElementById("res-vel-std").textContent = fmtMoney(stdPmt) + "/mo";
+      document.getElementById("res-vel-acc").textContent = fmtMoney(accPmt) + "/mo";
+    }
+
+    // Initialize all 5 calculators on page load
+    calcPayment();
+    calcAffordability();
+    calcRefi();
+    calcDSCR();
+    calcVelocity();
+  </script>
+
+</body>
+</html>
