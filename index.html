@@ -1157,6 +1157,25 @@
       font-weight: 700;
       font-size: 0.96rem;
       margin-top: 3px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lo-brand-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .lo-brand-logo-sm {
+      height: 18px;
+      width: auto;
+      display: inline-block;
+      vertical-align: middle;
     }
 
     .lo-dba-sub {
@@ -2174,7 +2193,13 @@
             <div class="lo-top">
               <div>
                 <h2>Md Wali Ullah</h2>
-                <div class="lo-meta">Mortgage Loan Originator | NMLS #2519090 | ZS Lending Network</div>
+                  <div class="lo-meta">
+                    <span>Mortgage Loan Originator | NMLS #2519090 |</span>
+                      <span class="lo-brand-inline">
+                        <img src="ZS_LENDING_icon_transparent_square.png" alt="ZS Lending Network" class="lo-brand-logo-sm" />
+                      <span class="wm-blue">ZS Lending</span> <span class="wm-green">Network</span>
+                    </span>
+                  </div>
                 <div class="lo-dba-sub">Powered by NEXA Mortgage, LLC (NMLS #1660690) &middot; Licensed in NJ</div>
               </div>
             </div>
