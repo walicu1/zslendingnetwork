@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Income &amp; DTI Worksheet | ZS Lending Network</title>
+  <link rel="icon" type="image/png" href="ZS_LENDING_icon_transparent_square.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            zsblue: {
+              dark: '#082449',
+              DEFAULT: '#0D3B75',
+              mid: '#1659A8',
+              soft: '#EBF3FC',
+            },
+            zsgreen: {
+              dark: '#0D5C25',
+              DEFAULT: '#168A38',
+              bright: '#22A847',
+              soft: '#EAF7EE',
+            },
+            zsbg: '#F7F9FC',
+            zsborder: '#DCE4EE',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --brand-blue-dark: #082449;
+      --brand-blue: #0D3B75;
+      --brand-blue-mid: #1659A8;
+      --brand-blue-soft: #EBF3FC;
+      --brand-green-dark: #0D5C25;
+      --brand-green: #168A38;
+      --brand-green-bright: #22A847;
+      --brand-green-soft: #EAF7EE;
+      --bg: #F7F9FC;
+      --border: #DCE4EE;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: #182230;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    .zs-gradient-bg {
+      background-color: var(--brand-blue-dark);
+      background-image:
+        linear-gradient(115deg, rgba(6, 26, 54, 0.72) 0%, rgba(11, 48, 96, 0.62) 56%, rgba(11, 74, 34, 0.66) 100%),
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85");
+      background-size: cover;
+      background-position: center 45%;
+      background-repeat: no-repeat;
+    }
+
+    .zs-wide-bg {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(180deg, rgba(235, 243, 252, 0.78) 0%, rgba(247, 249, 252, 0.72) 50%, rgba(234, 247, 238, 0.78) 100%),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=85");
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    .zs-footer-bg {
+      background-color: var(--brand-blue-dark);
+      background-image:
+        linear-gradient(110deg, rgba(6, 26, 54, 0.88) 0%, rgba(8, 36, 73, 0.80) 55%, rgba(11, 74, 34, 0.82) 100%),
+        url("https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=85");
+      background-size: cover;
+      background-position: center 65%;
+      background-repeat: no-repeat;
+    }
+
+    .zs-btn-gradient {
+      background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-green) 100%);
+    }
+    .zs-btn-gradient:hover {
+      filter: brightness(1.06);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Clean Print / Save-as-PDF Styles */
+    .print-only-header {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.5in;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #pinGate,
+      #toast,
+      header,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+
+      #appWrapper {
+        display: block !important;
+        min-height: auto !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-only-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+        border-bottom: 2px solid #082449;
+      }
+
+      .print-grid {
+        display: block !important;
+      }
+
+      aside {
+        width: 100% !important;
+        position: static !important;
+        margin-top: 16px !important;
+      }
+
+      #incomeList,
+      #debtList {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .break-inside-avoid {
+        break-inside: avoid !important;
+      }
+
+      body.print-income-only #view-dti,
+      body.print-income-only #incLeftColumn,
+      body.print-income-only #incTabsBar {
+        display: none !important;
+      }
+      body.print-income-only #view-income {
+        display: block !important;
+      }
+
+      body.print-dti-only #view-income {
+        display: none !important;
+      }
+      body.print-dti-only #view-dti {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="zs-wide-bg text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div id="toastContent" class="bg-zsblue-dark text-white px-4 py-3 rounded-xl shadow-xl border border-emerald-500/30 text-sm font-medium flex items-center gap-2">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastMessage">Done!</span>
+    </div>
+  </div>
+
+  <!-- 4-DIGIT PIN LOCK SCREEN (Unbranded) -->
+  <div id="pinGate" class="fixed inset-0 z-50 zs-gradient-bg flex items-center justify-center p-4 no-print">
+    <div id="pinCard" class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-white/20 p-7 text-center">
+      <div class="flex flex-col items-center mb-5">
+        <div class="w-14 h-14 rounded-2xl bg-zsblue-soft border border-zsborder flex items-center justify-center mb-3 shadow-sm">
+          <svg class="w-7 h-7 text-zsblue-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div class="text-xl font-extrabold tracking-tight leading-tight">
+          <span class="text-zsblue-dark">ZS Lending</span> <span class="text-zsgreen">Network</span>
+        </div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">Internal MLO Worksheet &bull; Income &amp; DTI</span>
+      </div>
+
+      <p class="text-xs text-slate-600 mb-4">Enter your 4-digit passcode to unlock.</p>
+
+      <form onsubmit="verifyPin(event)" class="space-y-4">
+        <input
+          id="pinInput"
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="4"
+          autocomplete="off"
+          placeholder="&bull; &bull; &bull; &bull;"
+          class="w-40 mx-auto block text-center text-2xl font-extrabold tracking-[0.55em] py-2.5 px-3 rounded-xl border-2 border-zsborder bg-zsbg text-zsblue-dark focus:border-zsgreen focus:bg-white outline-none transition"
+        />
+        <p id="pinError" class="hidden text-xs font-semibold text-rose-600">Incorrect passcode. Please try again.</p>
+        <button type="submit" class="w-full py-3 rounded-xl zs-btn-gradient text-white font-bold text-sm shadow-md transition active:scale-[0.99]">
+          Unlock Worksheet
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP WRAPPER -->
+  <div id="appWrapper" class="hidden min-h-screen flex flex-col">
+
+    <!-- Top Header (Completely Unbranded) -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-zsborder sticky top-0 z-30 shadow-sm no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title + Tool Switcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-3">
+            <a href="/" class="flex items-center shrink-0" title="Back to zslendingnetwork.com">
+              <img src="ZS_LENDING_icon_transparent_square.png" alt="ZS Lending Network" class="h-11 w-auto block" onerror="this.style.display='none'" />
+            </a>
+            <div class="border-l border-zsborder pl-3">
+              <h1 class="text-base sm:text-lg font-extrabold text-zsblue-dark leading-tight flex items-center gap-2 flex-wrap">
+                <span>Income &amp; DTI Worksheet</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-zsgreen-soft text-zsgreen-dark border border-zsgreen/25">Internal MLO</span>
+              </h1>
+              <p class="text-[11px] sm:text-xs text-slate-500">
+                <span class="font-semibold text-zsblue">ZS Lending</span> <span class="font-semibold text-zsgreen">Network</span> &bull; Powered by NEXA Mortgage, LLC
+              </p>
+            </div>
+          </div>
+
+          <!-- Primary Tool Switcher -->
+          <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-zsborder self-start sm:self-auto">
+            <button
+              id="navBtnIncome"
+              onclick="switchMainView('income')"
+              class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all bg-zsblue-dark text-white shadow-sm"
+            >
+              1. Qualifying Income
+            </button>
+            <button
+              id="navBtnDTI"
+              onclick="switchMainView('dti')"
+              class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all text-slate-600 hover:text-zsblue-dark"
+            >
+              2. DTI Calculator
+            </button>
+          </div>
+        </div>
+
+        <!-- Program Toggle + Security Buttons -->
+        <div class="flex items-center gap-2 self-start lg:self-auto w-full lg:w-auto flex-wrap sm:flex-nowrap">
+          <div class="flex items-center bg-zsblue-soft p-1 rounded-xl border border-zsborder flex-1 lg:flex-none">
+            <button id="btnProgCONV" onclick="setProgram('CONV')" class="flex-1 lg:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-zsblue-dark shadow-sm">
+              Conv
+            </button>
+            <button id="btnProgFHA" onclick="setProgram('FHA')" class="flex-1 lg:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-zsblue-dark">
+              FHA
+            </button>
+            <button id="btnProgVA" onclick="setProgram('VA')" class="flex-1 lg:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-zsblue-dark">
+              VA
+            </button>
+            <button id="btnProgUSDA" onclick="setProgram('USDA')" class="flex-1 lg:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-zsblue-dark">
+              USDA
+            </button>
+          </div>
+
+          <button onclick="changePinPrompt()" title="Change Passcode" class="px-3 py-2 rounded-xl border border-zsborder bg-white hover:bg-zsblue-soft hover:text-zsblue-dark text-slate-600 text-xs font-bold transition shrink-0 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+            </svg>
+            <span class="hidden sm:inline">PIN</span>
+          </button>
+
+          <button onclick="lockTool()" title="Lock Worksheet" class="px-3 py-2 rounded-xl border border-zsborder bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-slate-600 text-xs font-bold transition shrink-0 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span class="hidden sm:inline">Lock</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+
+      <!-- Print-only Header (Unbranded) -->
+      <div class="print-only-header">
+        <div class="flex items-center gap-3">
+          <img src="ZS_LENDING_icon_transparent_square.png" alt="ZS Lending Network" class="w-12 h-12 object-contain" onerror="this.style.display='none'" />
+          <div>
+            <div class="text-lg font-extrabold leading-tight">
+              <span class="text-zsblue-dark">ZS Lending</span> <span class="text-zsgreen">Network</span>
+            </div>
+            <div class="text-[11px] font-semibold text-zsgreen-dark">Connecting You to the Right Mortgage</div>
+          </div>
+        </div>
+        <div class="text-right">
+          <h2 class="text-base font-extrabold text-zsblue-dark" id="printTitle">Qualifying Income Summary</h2>
+          <p class="text-xs text-slate-500 mt-0.5" id="printModeSubtitle">Program: Conventional (Fannie Mae / Freddie Mac)</p>
+          <p class="text-[11px] text-slate-400" id="printDate"></p>
+        </div>
+      </div>
+
+      <!-- Shared Guideline Banner -->
+      <div id="programBanner" class="mb-6 rounded-xl bg-zsblue-soft border border-zsblue/20 px-4 py-3 flex items-start gap-3 no-print">
+        <svg class="w-5 h-5 text-zsblue mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div class="text-xs sm:text-sm text-zsblue-dark" id="programBannerText">
+          <span class="font-bold">Conventional Guidelines:</span> Non-taxable gross-up defaults to <strong>25%</strong>. Standard back-end DTI up to <strong>45%</strong> (up to <strong>50%</strong> with DU/LPA approval &amp; strong compensating factors).
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 1: QUALIFYING INCOME CALCULATOR                             -->
+      <!-- ================================================================ -->
+      <div id="view-income">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start print-grid">
+          <!-- Left Column: Borrower Manager, Tabs & Forms (8 cols) -->
+          <div id="incLeftColumn" class="lg:col-span-8 space-y-5">
+
+            <!-- Dynamic Borrowers Panel (Name + Add Borrower) -->
+            <div class="bg-white rounded-2xl border border-zsborder shadow-sm p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Borrowers &amp; Active Profile</p>
+                  <p class="text-xs text-slate-600 mt-0.5">Name each borrower, click to select who you're adding income for, or add more borrowers.</p>
+                </div>
+                <button
+                  type="button"
+                  onclick="addBorrower()"
+                  class="px-3.5 py-2 rounded-xl bg-zsblue-soft hover:bg-zsblue text-zsblue-dark hover:text-white border border-zsblue/30 text-xs font-bold transition shrink-0 self-start sm:self-auto flex items-center gap-1.5"
+                >
+                  <span>+ Add Borrower</span>
+                </button>
+              </div>
+
+              <!-- Dynamic Borrower Pills / Name Inputs -->
+              <div id="borrowerSelectorList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Income Type Tabs -->
+            <div id="incTabsBar" class="bg-white rounded-2xl border border-zsborder shadow-sm p-1.5 overflow-x-auto">
+              <div class="flex gap-1 min-w-max">
+                <button onclick="switchTab('w2')" id="tab-w2" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-zsblue-dark text-white shadow-sm border-b-2 border-zsgreen-bright">
+                  W-2 Base Pay
+                </button>
+                <button onclick="switchTab('variable')" id="tab-variable" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-zsblue-soft hover:text-zsblue-dark">
+                  Variable (OT / Bonus / Comm)
+                </button>
+                <button onclick="switchTab('selfEmployed')" id="tab-selfEmployed" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-zsblue-soft hover:text-zsblue-dark">
+                  Self-Employed (Sch C)
+                </button>
+                <button onclick="switchTab('other')" id="tab-other" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-zsblue-soft hover:text-zsblue-dark">
+                  Other Income
+                </button>
+                <button onclick="switchTab('rental')" id="tab-rental" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-zsblue-soft hover:text-zsblue-dark">
+                  Rental (75% Rule)
+                </button>
+              </div>
+            </div>
+
+            <!-- Income Calculator Card Container -->
+            <div class="bg-white rounded-2xl border border-zsborder border-t-4 border-t-zsblue shadow-sm overflow-hidden">
+
+              <!-- 1. W-2 FIXED BASE INCOME -->
+              <section id="panel-w2" class="tab-panel p-5 sm:p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+                  <div>
+                    <h2 class="text-lg font-extrabold text-zsblue-dark">W-2 Fixed Base Income</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Salaried or guaranteed full-time hourly employment.</p>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-zsblue-soft text-zsblue self-start">Base Formula</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Income Label (optional)</label>
+                    <input id="w2Label" type="text" placeholder="e.g., Primary Job - ABC Corp" class="w-full px-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-medium focus:ring-2 focus:ring-zsblue focus:border-zsblue focus:bg-white outline-none transition" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Pay Frequency</label>
+                    <select id="w2Freq" onchange="calcW2()" class="w-full px-3.5 py-2.5 rounded-xl border border-zsborder text-sm font-medium bg-zsbg focus:ring-2 focus:ring-zsblue focus:border-zsblue focus:bg-white outline-none transition">
+                      <option value="annual">Annual Salary</option>
+                      <option value="monthly">Monthly</option>
+                      <option value="semimonthly">Semi-Monthly (Twice a month / 24 per yr)</option>
+                      <option value="biweekly" selected>Bi-Weekly (Every 2 weeks / 26 per yr)</option>
+                      <option value="weekly">Weekly (52 per yr)</option>
+                      <option value="hourly">Hourly (Guaranteed Hours)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label id="w2AmountLabel" class="block text-xs font-bold text-zsblue-dark mb-1.5">Gross Pay per Period ($)</label>
+                    <div class="relative">
+                      <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm font-semibold">$</span>
+                      <input id="w2Amount" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcW2()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:border-zsblue focus:bg-white outline-none transition" />
+                    </div>
+                  </div>
+                  <div id="w2HoursWrap" class="hidden">
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Guaranteed Hours per Week</label>
+                    <input id="w2Hours" type="number" step="0.5" min="0" max="80" value="40" oninput="calcW2()" class="w-full px-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:border-zsblue focus:bg-white outline-none transition" />
+                  </div>
+                </div>
+
+                <!-- Optional YTD Sanity Check -->
+                <div class="bg-zsbg rounded-xl p-4 border border-zsborder space-y-3">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-zsblue-dark">Optional: YTD Paystub Verification Check</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zsgreen-soft border border-zsgreen/25 text-zsgreen-dark">Recommended</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">YTD Base Gross Earnings ($)</label>
+                      <div class="relative">
+                        <span class="absolute left-3 top-2 text-slate-400 text-sm">$</span>
+                        <input id="w2Ytd" type="number" step="0.01" min="0" placeholder="Leave blank to skip" oninput="calcW2()" class="w-full pl-7 pr-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">Months Elapsed in Year (e.g., 6.5)</label>
+                      <input id="w2Months" type="number" step="0.01" min="0.1" max="12" placeholder="e.g., 6" oninput="calcW2()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                  </div>
+                  <div id="w2YtdWarning" class="hidden text-xs rounded-lg p-3 border"></div>
+                </div>
+
+                <div class="bg-gradient-to-br from-zsblue-dark to-zsblue text-white rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+                  <div>
+                    <p class="text-xs text-emerald-300 uppercase tracking-wider font-bold">Calculated Qualifying Monthly</p>
+                    <p id="w2Result" class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">$0.00</p>
+                    <p id="w2Formula" class="text-xs text-slate-300 mt-1">Formula: (Gross × 26) ÷ 12</p>
+                  </div>
+                  <button onclick="addW2()" class="add-owner-btn px-5 py-3 rounded-xl bg-zsgreen hover:bg-zsgreen-bright text-white text-sm font-bold shadow-sm transition active:scale-[0.98] shrink-0">
+                    + Add to Borrower 1
+                  </button>
+                </div>
+              </section>
+
+              <!-- 2. VARIABLE INCOME -->
+              <section id="panel-variable" class="tab-panel hidden p-5 sm:p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+                  <div>
+                    <h2 class="text-lg font-extrabold text-zsblue-dark">Variable Income</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Overtime, Bonus, Commission, Shift Differential, or Variable Hourly.</p>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-zsblue-soft text-zsblue self-start">Trend Analysis</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Income Type / Label</label>
+                    <input id="varLabel" type="text" placeholder="e.g., Annual Bonus or Overtime" class="w-full px-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-medium focus:ring-2 focus:ring-zsblue focus:bg-white outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Months Elapsed (Current YTD)</label>
+                    <input id="varMonths" type="number" step="0.01" min="0.1" max="12" value="6" oninput="calcVariable()" class="w-full px-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">YTD Earnings ($)</label>
+                    <div class="relative">
+                      <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm">$</span>
+                      <input id="varYtd" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcVariable()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Prior Year Earnings (1 Year Ago) ($)</label>
+                    <div class="relative">
+                      <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm">$</span>
+                      <input id="varYear1" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcVariable()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none" />
+                    </div>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Two Years Ago Earnings (Optional for 2-Yr + YTD Avg) ($)</label>
+                    <div class="relative">
+                      <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm">$</span>
+                      <input id="varYear2" type="number" step="0.01" min="0" placeholder="Optional" oninput="calcVariable()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="bg-zsbg border border-zsborder rounded-xl p-3">
+                    <p class="text-[11px] font-bold text-slate-500 uppercase">YTD Monthly Avg</p>
+                    <p id="varAvgYtd" class="text-base font-extrabold text-zsblue-dark mt-0.5">$0.00</p>
+                  </div>
+                  <div class="bg-zsbg border border-zsborder rounded-xl p-3">
+                    <p class="text-[11px] font-bold text-slate-500 uppercase">1-Yr + YTD Avg</p>
+                    <p id="varAvg1Yr" class="text-base font-extrabold text-zsblue-dark mt-0.5">$0.00</p>
+                  </div>
+                  <div class="bg-zsbg border border-zsborder rounded-xl p-3">
+                    <p class="text-[11px] font-bold text-slate-500 uppercase">2-Yr + YTD Avg</p>
+                    <p id="varAvg2Yr" class="text-base font-extrabold text-zsblue-dark mt-0.5">$0.00</p>
+                  </div>
+                </div>
+
+                <div id="varTrendBanner" class="hidden rounded-xl p-3.5 text-xs border"></div>
+
+                <div class="bg-gradient-to-br from-zsblue-dark to-zsblue text-white rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+                  <div>
+                    <p class="text-xs text-emerald-300 uppercase tracking-wider font-bold">Conservative Qualifying Monthly</p>
+                    <p id="varResult" class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">$0.00</p>
+                    <p id="varNote" class="text-xs text-slate-300 mt-1">Enter earnings above to analyze trend &amp; average.</p>
+                  </div>
+                  <button onclick="addVariable()" class="add-owner-btn px-5 py-3 rounded-xl bg-zsgreen hover:bg-zsgreen-bright text-white text-sm font-bold shadow-sm transition active:scale-[0.98] shrink-0">
+                    + Add to Borrower 1
+                  </button>
+                </div>
+              </section>
+
+              <!-- 3. SELF-EMPLOYED (SCHEDULE C) -->
+              <section id="panel-selfEmployed" class="tab-panel hidden p-5 sm:p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+                  <div>
+                    <h2 class="text-lg font-extrabold text-zsblue-dark">Self-Employed (Schedule C)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Quick sole proprietorship cash-flow calculator with standard add-backs.</p>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-zsgreen-soft text-zsgreen-dark self-start">IRS Form 1040 Sch C</span>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Business Name / Label (optional)</label>
+                  <input id="seLabel" type="text" placeholder="e.g., Smith Consulting LLC (Sch C)" class="w-full px-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-medium focus:ring-2 focus:ring-zsblue focus:bg-white outline-none" />
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-zsbg rounded-xl p-4 border border-zsborder space-y-3">
+                    <h3 class="text-xs font-extrabold text-zsblue-dark uppercase tracking-wider">Most Recent Year (Year 1)</h3>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">Net Profit / Loss (Line 31) ($)</label>
+                      <input id="seY1Net" type="number" step="0.01" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">+ Depreciation (Line 13) ($)</label>
+                      <input id="seY1Dep" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">+ Depletion (Line 12) ($)</label>
+                      <input id="seY1Depl" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">+ Business Use of Home (Line 30) ($)</label>
+                      <input id="seY1Home" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">+ Mileage / Amortization Add-back ($)</label>
+                      <input id="seY1Mile" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-rose-700 mb-1">− Meals &amp; Entertainment Exclusion ($)</label>
+                      <input id="seY1Meals" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-rose-200 text-sm bg-white focus:ring-2 focus:ring-rose-400 outline-none" />
+                    </div>
+                    <div class="pt-2 border-t border-zsborder flex justify-between items-center">
+                      <span class="text-xs font-bold text-slate-600">Year 1 Adjusted Annual:</span>
+                      <span id="seY1Total" class="text-sm font-extrabold text-zsblue-dark">$0.00</span>
+                    </div>
+                  </div>
+
+                  <div class="bg-zsbg rounded-xl p-4 border border-zsborder space-y-3">
+                    <h3 class="text-xs font-extrabold text-zsblue-dark uppercase tracking-wider">Prior Year (Year 2)</h3>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">Net Profit / Loss (Line 31) ($)</label>
+                      <input id="seY2Net" type="number" step="0.01" placeholder="Optional" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">+ Depreciation (Line 13) ($)</label>
+                      <input id="seY2Dep" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">+ Depletion (Line 12) ($)</label>
+                      <input id="seY2Depl" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">+ Business Use of Home (Line 30) ($)</label>
+                      <input id="seY2Home" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-1">+ Mileage / Amortization Add-back ($)</label>
+                      <input id="seY2Mile" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-rose-700 mb-1">− Meals &amp; Entertainment Exclusion ($)</label>
+                      <input id="seY2Meals" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcSE()" class="w-full px-3 py-2 rounded-lg border border-rose-200 text-sm bg-white focus:ring-2 focus:ring-rose-400 outline-none" />
+                    </div>
+                    <div class="pt-2 border-t border-zsborder flex justify-between items-center">
+                      <span class="text-xs font-bold text-slate-600">Year 2 Adjusted Annual:</span>
+                      <span id="seY2Total" class="text-sm font-extrabold text-zsblue-dark">$0.00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="seTrendBanner" class="hidden rounded-xl p-3.5 text-xs border"></div>
+
+                <div class="bg-gradient-to-br from-zsblue-dark to-zsblue text-white rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+                  <div>
+                    <p class="text-xs text-emerald-300 uppercase tracking-wider font-bold">Qualifying Monthly (Sch C)</p>
+                    <p id="seResult" class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">$0.00</p>
+                    <p id="seNote" class="text-xs text-slate-300 mt-1">Enter Year 1 (and optionally Year 2) numbers.</p>
+                  </div>
+                  <button onclick="addSE()" class="add-owner-btn px-5 py-3 rounded-xl bg-zsgreen hover:bg-zsgreen-bright text-white text-sm font-bold shadow-sm transition active:scale-[0.98] shrink-0">
+                    + Add to Borrower 1
+                  </button>
+                </div>
+              </section>
+
+              <!-- 4. OTHER INCOME -->
+              <section id="panel-other" class="tab-panel hidden p-5 sm:p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+                  <div>
+                    <h2 class="text-lg font-extrabold text-zsblue-dark">Other Income</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Social Security, Disability, Child Support, Alimony, Pension, or VA Benefits.</p>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-zsgreen-soft text-zsgreen-dark self-start">Gross-Up Eligible</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Income Source</label>
+                    <select id="otherType" class="w-full px-3.5 py-2.5 rounded-xl border border-zsborder text-sm font-medium bg-zsbg focus:ring-2 focus:ring-zsblue focus:bg-white outline-none">
+                      <option value="Social Security">Social Security</option>
+                      <option value="Disability">Disability Income</option>
+                      <option value="VA Benefits">VA Disability / Benefits</option>
+                      <option value="Pension / Retirement">Pension / Retirement</option>
+                      <option value="Child Support">Child Support</option>
+                      <option value="Alimony">Alimony</option>
+                      <option value="Other Fixed Income">Other Fixed Income</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Monthly Amount ($)</label>
+                    <div class="relative">
+                      <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm">$</span>
+                      <input id="otherAmount" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcOther()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-zsbg border border-zsborder rounded-xl p-4 space-y-3">
+                  <div class="flex items-start justify-between gap-4">
+                    <label class="flex items-start gap-3 cursor-pointer">
+                      <input id="otherNonTax" type="checkbox" onchange="calcOther()" class="mt-1 w-4 h-4 accent-zsgreen rounded border-zsborder" />
+                      <div>
+                        <span class="text-sm font-bold text-zsblue-dark">Non-Taxable Income? (Apply Gross-Up)</span>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                          Automatically applies <strong id="grossUpDefaultLabel" class="text-zsgreen-dark">25%</strong> for <span id="grossUpProgramLabel">Conventional (Fannie Mae / Freddie Mac)</span>.
+                        </p>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div id="otherOverrideWrap" class="hidden pt-2 border-t border-zsborder flex flex-col sm:flex-row sm:items-center gap-3">
+                    <label class="text-xs font-semibold text-zsblue-dark">Override Gross-Up % (optional, e.g. actual tax rate):</label>
+                    <div class="relative w-32">
+                      <input id="otherGrossUpPct" type="number" step="0.5" min="0" max="50" value="25" oninput="calcOther()" class="w-full px-3 py-1.5 pr-7 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                      <span class="absolute right-3 top-1.5 text-slate-400 text-sm">%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5 bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900">
+                  <svg class="w-4 h-4 text-amber-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span><strong>3-Year Continuance Guideline:</strong> For income with a defined expiration date (such as Child Support, Alimony, or certain Disability awards), lenders must verify it is likely to continue for at least <strong>3 years</strong> from the note date.</span>
+                </div>
+
+                <div class="bg-gradient-to-br from-zsblue-dark to-zsblue text-white rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+                  <div>
+                    <p class="text-xs text-emerald-300 uppercase tracking-wider font-bold">Qualifying Monthly Amount</p>
+                    <p id="otherResult" class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">$0.00</p>
+                    <p id="otherFormula" class="text-xs text-slate-300 mt-1">Standard monthly amount (no gross-up).</p>
+                  </div>
+                  <button onclick="addOther()" class="add-owner-btn px-5 py-3 rounded-xl bg-zsgreen hover:bg-zsgreen-bright text-white text-sm font-bold shadow-sm transition active:scale-[0.98] shrink-0">
+                    + Add to Borrower 1
+                  </button>
+                </div>
+              </section>
+
+              <!-- 5. RENTAL INCOME (75% RULE) -->
+              <section id="panel-rental" class="tab-panel hidden p-5 sm:p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+                  <div>
+                    <h2 class="text-lg font-extrabold text-zsblue-dark">Rental Income (75% Rule)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Quick calculation using Lease Agreement or Form 1007 Fair Market Rent.</p>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-zsblue-soft text-zsblue self-start">75% Occupancy Factor</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Property Address / Label (optional)</label>
+                    <input id="rentLabel" type="text" placeholder="e.g., 123 Main St Rental" class="w-full px-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-medium focus:ring-2 focus:ring-zsblue focus:bg-white outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Gross Monthly Rent ($)</label>
+                    <div class="relative">
+                      <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm">$</span>
+                      <input id="rentGross" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcRental()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Monthly PITIA (Optional) ($)</label>
+                    <div class="relative">
+                      <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm">$</span>
+                      <input id="rentPitia" type="number" step="0.01" min="0" placeholder="Leave 0 for gross 75% only" oninput="calcRental()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="bg-zsbg border border-zsborder rounded-xl p-3">
+                    <p class="text-[11px] font-bold text-slate-500 uppercase">75% of Gross Rent</p>
+                    <p id="rent75" class="text-base font-extrabold text-zsblue-dark mt-0.5">$0.00</p>
+                  </div>
+                  <div class="bg-zsbg border border-zsborder rounded-xl p-3">
+                    <p class="text-[11px] font-bold text-slate-500 uppercase">Net Cash Flow Status</p>
+                    <p id="rentStatus" class="text-base font-extrabold text-slate-700 mt-0.5">—</p>
+                  </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-zsblue-dark to-zsblue text-white rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+                  <div>
+                    <p class="text-xs text-emerald-300 uppercase tracking-wider font-bold">Net Qualifying Monthly Rental</p>
+                    <p id="rentResult" class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">$0.00</p>
+                    <p id="rentFormula" class="text-xs text-slate-300 mt-1">Formula: (Gross Rent × 0.75) − PITIA</p>
+                  </div>
+                  <button onclick="addRental()" class="add-owner-btn px-5 py-3 rounded-xl bg-zsgreen hover:bg-zsgreen-bright text-white text-sm font-bold shadow-sm transition active:scale-[0.98] shrink-0">
+                    + Add to Borrower 1
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Right Column: Sticky Income Summary Card (4 cols) -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+            <div class="bg-white rounded-2xl border border-zsborder shadow-sm overflow-hidden break-inside-avoid">
+              <div class="bg-gradient-to-br from-zsblue-dark to-zsblue text-white p-5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Combined Qualifying Income</span>
+                  <span class="prog-badge text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zsgreen text-white">CONV</span>
+                </div>
+                <div id="totalMonthly" class="text-3xl sm:text-4xl font-extrabold mt-2 tracking-tight">$0.00</div>
+                <p class="text-xs text-slate-300 mt-1">per month</p>
+
+                <!-- Dynamic Borrower Subtotals -->
+                <div id="borrowerSubtotalsList" class="mt-4 pt-3 border-t border-white/15 space-y-1.5 text-xs">
+                  <!-- Populated by JS -->
+                </div>
+                <div class="pt-2 mt-2 border-t border-white/10 flex items-center justify-between text-sm">
+                  <span class="text-slate-300">Annualized Total:</span>
+                  <span id="totalAnnual" class="font-bold text-emerald-300">$0.00 / yr</span>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-5 space-y-4">
+                <button onclick="switchMainView('dti')" class="w-full py-2.5 px-3 rounded-xl zs-btn-gradient text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2 no-print">
+                  <span>Use This Income in DTI Calculator</span>
+                  <span>&rarr;</span>
+                </button>
+
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-bold text-zsblue-dark uppercase tracking-wider">Added Income Sources (<span id="itemCount">0</span>)</h3>
+                  <button onclick="clearAllItems()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline no-print">
+                    Clear All
+                  </button>
+                </div>
+
+                <div id="incomeList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                  <!-- Populated by JS -->
+                </div>
+
+                <div class="pt-2 grid grid-cols-2 gap-2 no-print">
+                  <button onclick="copyIncomeSummary()" class="w-full py-2.5 px-3 rounded-xl bg-zsgreen-soft hover:bg-zsgreen text-zsgreen-dark hover:text-white border border-zsgreen/40 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    Copy
+                  </button>
+                  <button onclick="printCurrentView('income')" class="w-full py-2.5 px-3 rounded-xl bg-zsblue-soft hover:bg-zsblue text-zsblue-dark hover:text-white border border-zsblue/30 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <polyline points="6 9 6 2 18 2 18 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <rect x="6" y="14" width="12" height="8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                    </svg>
+                    Print / PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] leading-relaxed text-slate-500 px-1">
+              <strong class="text-zsblue-dark">Worksheet Notice:</strong> This is an informal estimation worksheet based on standard agency guidelines. Final qualifying income is subject to full documentation review, automated underwriting findings (DU/LPA/TOTAL/GUS), and lender overlays.
+            </p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 2: DTI CALCULATOR (Auto-Synced from Qualifying Income)      -->
+      <!-- ================================================================ -->
+      <div id="view-dti" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start print-grid">
+
+          <!-- Left Column: Inputs (8 cols) -->
+          <div class="lg:col-span-8 space-y-5">
+
+            <!-- 1. GROSS MONTHLY INCOME (Dynamic Borrower List) -->
+            <section class="bg-white rounded-2xl border border-zsborder border-t-4 border-t-zsblue shadow-sm p-5 sm:p-6 space-y-4 break-inside-avoid">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3.5">
+                <div>
+                  <h2 class="text-lg font-extrabold text-zsblue-dark">1. Gross Monthly Qualifying Income</h2>
+                  <p class="text-xs text-slate-500">Auto-synced from your borrowers in Tab 1—or edit names/amounts manually.</p>
+                </div>
+                <div class="flex items-center gap-2 self-start flex-wrap">
+                  <button type="button" onclick="syncIncomeToDTI(true)" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-zsblue-soft text-zsblue hover:bg-zsblue hover:text-white transition no-print">
+                    &#8635; Sync from Income
+                  </button>
+                  <button type="button" onclick="addBorrower()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-zsgreen-soft text-zsgreen-dark hover:bg-zsgreen hover:text-white transition no-print">
+                    + Add Borrower
+                  </button>
+                  <span class="text-sm font-extrabold text-zsgreen-dark bg-zsgreen-soft px-3 py-1 rounded-full" id="sectionIncomeTotal">$0.00 / mo</span>
+                </div>
+              </div>
+
+              <!-- Dynamic DTI Borrower Income Inputs -->
+              <div id="dtiBorrowerInputs" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <!-- Populated by JS -->
+              </div>
+              <div class="pt-1 border-t border-slate-100 max-w-xs">
+                <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Other / Additional Income ($/mo)</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm font-semibold">$</span>
+                  <input id="incOther" type="number" step="0.01" min="0" placeholder="0.00" oninput="recalcDTI()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none transition" />
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. PROPOSED HOUSING PAYMENT (PITIA) -->
+            <section class="bg-white rounded-2xl border border-zsborder border-t-4 border-t-zsgreen shadow-sm p-5 sm:p-6 space-y-4 break-inside-avoid">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3.5">
+                <div>
+                  <h2 class="text-lg font-extrabold text-zsblue-dark">2. Proposed Housing Payment (PITIA)</h2>
+                  <p class="text-xs text-slate-500">Monthly housing expense used for the Front-End ratio.</p>
+                </div>
+                <span class="text-sm font-extrabold text-zsblue-dark bg-zsblue-soft px-3 py-1 rounded-full self-start" id="sectionHousingTotal">$0.00 / mo</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Principal &amp; Interest ($)</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm font-semibold">$</span>
+                    <input id="hPI" type="number" step="0.01" min="0" placeholder="0.00" oninput="recalcDTI()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none transition" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Property Taxes ($/mo)</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm font-semibold">$</span>
+                    <input id="hTax" type="number" step="0.01" min="0" placeholder="0.00" oninput="recalcDTI()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none transition" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Homeowners Ins. ($/mo)</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm font-semibold">$</span>
+                    <input id="hIns" type="number" step="0.01" min="0" placeholder="0.00" oninput="recalcDTI()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none transition" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-zsblue-dark mb-1.5">PMI / MIP ($/mo)</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm font-semibold">$</span>
+                    <input id="hMI" type="number" step="0.01" min="0" placeholder="0.00" oninput="recalcDTI()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none transition" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-zsblue-dark mb-1.5">HOA / Condo Dues ($/mo)</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm font-semibold">$</span>
+                    <input id="hHOA" type="number" step="0.01" min="0" placeholder="0.00" oninput="recalcDTI()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none transition" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-zsblue-dark mb-1.5">Flood / Other ($/mo)</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm font-semibold">$</span>
+                    <input id="hOther" type="number" step="0.01" min="0" placeholder="0.00" oninput="recalcDTI()" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none transition" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. MONTHLY RECURRING LIABILITIES -->
+            <section class="bg-white rounded-2xl border border-zsborder border-t-4 border-t-zsblue shadow-sm p-5 sm:p-6 space-y-4 break-inside-avoid">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3.5">
+                <div>
+                  <h2 class="text-lg font-extrabold text-zsblue-dark">3. Monthly Recurring Liabilities</h2>
+                  <p class="text-xs text-slate-500">Minimum credit report payments, auto loans, student loans, support, etc.</p>
+                </div>
+                <span class="text-sm font-extrabold text-zsblue-dark bg-zsblue-soft px-3 py-1 rounded-full self-start" id="sectionDebtTotal">$0.00 / mo</span>
+              </div>
+
+              <div class="bg-zsbg border border-zsborder rounded-xl p-4 space-y-3 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                  <div class="sm:col-span-4">
+                    <label class="block text-[11px] font-bold text-zsblue-dark mb-1">Category</label>
+                    <select id="debtCat" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none">
+                      <option value="Auto Loan">Auto Loan</option>
+                      <option value="Credit Card">Credit Card</option>
+                      <option value="Student Loan">Student Loan</option>
+                      <option value="Personal Loan">Personal Loan</option>
+                      <option value="Child Support / Alimony">Child Support / Alimony</option>
+                      <option value="Other Liability">Other Liability</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-4">
+                    <label class="block text-[11px] font-bold text-zsblue-dark mb-1">Label (optional)</label>
+                    <input id="debtLabel" type="text" placeholder="e.g., Honda Civic" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-bold text-zsblue-dark mb-1">$/mo</label>
+                    <input id="debtAmt" type="number" step="0.01" min="0" placeholder="0.00" onkeydown="if(event.key==='Enter'){event.preventDefault();addDebt();}" class="w-full px-3 py-2 rounded-lg border border-zsborder text-sm font-semibold bg-white focus:ring-2 focus:ring-zsblue outline-none" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <button type="button" onclick="addDebt()" class="w-full py-2 px-3 rounded-lg bg-zsgreen hover:bg-zsgreen-bright text-white text-sm font-bold transition shadow-sm">
+                      + Add
+                    </button>
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  <strong>Tip:</strong> For deferred student loans with no monthly payment reported, guidelines commonly use <strong>0.5%</strong> of the balance (FHA/Freddie) or <strong>1%</strong> (Fannie/VA fallback) unless documented otherwise.
+                </p>
+              </div>
+
+              <div id="debtList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                <div class="text-center py-6 px-4 rounded-xl border border-dashed border-zsborder bg-zsbg/60">
+                  <p class="text-xs font-semibold text-slate-500">No monthly liabilities added yet.</p>
+                </div>
+              </div>
+
+              <div class="flex justify-end no-print">
+                <button type="button" onclick="clearDebts()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline">
+                  Clear All Liabilities
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Sticky Live DTI Summary Card (4 cols) -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+            <div class="bg-white rounded-2xl border border-zsborder shadow-sm overflow-hidden break-inside-avoid">
+              <div class="bg-gradient-to-br from-zsblue-dark to-zsblue text-white p-5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Back-End DTI Ratio</span>
+                  <span class="prog-badge text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zsgreen text-white">CONV</span>
+                </div>
+                <div id="backEndDTI" class="text-4xl font-extrabold mt-2 tracking-tight">0.00%</div>
+                <div id="statusBadge" class="inline-block mt-2 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 text-emerald-200">
+                  Enter Income &amp; Obligations
+                </div>
+
+                <div class="mt-4">
+                  <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+                    <div id="dtiBar" class="h-full rounded-full bg-zsgreen-bright transition-all duration-300" style="width: 0%;"></div>
+                  </div>
+                  <div class="flex justify-between text-[10px] text-slate-300 mt-1">
+                    <span>0%</span>
+                    <span id="barMidMark">45%</span>
+                    <span>60%+</span>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-sm">
+                  <span class="text-slate-300">Front-End DTI:</span>
+                  <span id="frontEndDTI" class="font-bold text-white text-base">0.00%</span>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-5 space-y-3 text-sm">
+                <div class="flex justify-between text-slate-600">
+                  <span>Gross Monthly Income</span>
+                  <strong class="text-zsblue-dark" id="sumIncome">$0.00</strong>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>Proposed Housing (PITIA)</span>
+                  <strong class="text-zsblue-dark" id="sumHousing">$0.00</strong>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>Other Monthly Debts</span>
+                  <strong class="text-zsblue-dark" id="sumDebts">$0.00</strong>
+                </div>
+                <div class="pt-2.5 border-t border-zsborder flex justify-between font-bold">
+                  <span class="text-zsblue-dark">Total Monthly Obligations</span>
+                  <span class="text-zsblue-dark" id="sumTotalOblig">$0.00</span>
+                </div>
+                <div class="flex justify-between text-xs pt-1 text-slate-500">
+                  <span>Remaining Gross / mo</span>
+                  <strong class="text-zsgreen-dark" id="sumResidual">$0.00</strong>
+                </div>
+
+                <div class="pt-3 grid grid-cols-2 gap-2 no-print">
+                  <button onclick="copyDTISummary()" class="w-full py-2.5 px-3 rounded-xl bg-zsgreen-soft hover:bg-zsgreen text-zsgreen-dark hover:text-white border border-zsgreen/40 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    Copy
+                  </button>
+                  <button onclick="printCurrentView('dti')" class="w-full py-2.5 px-3 rounded-xl bg-zsblue-soft hover:bg-zsblue text-zsblue-dark hover:text-white border border-zsblue/30 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <polyline points="6 9 6 2 18 2 18 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <rect x="6" y="14" width="12" height="8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                    </svg>
+                    Print / PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] leading-relaxed text-slate-500 px-1">
+              <strong class="text-zsblue-dark">Worksheet Notice:</strong> This is an informal estimation worksheet based on standard agency DTI benchmarks. Final qualification depends on full documentation, automated underwriting findings (DU/LPA/TOTAL/GUS), residual income requirements, and lender overlays.
+            </p>
+          </aside>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Print-only Compliance Footer -->
+    <div class="hidden print:block mt-6 pt-3 border-t border-slate-300 text-[10px] leading-relaxed text-slate-600">
+      <strong class="text-zsblue-dark">Md Wali Ullah</strong> &bull; Mortgage Loan Originator &bull; NMLS #2519090 &bull; Phone: <strong>(609) 553-1624</strong> &bull; Email: <strong>md.ullah@zslendingnetwork.com</strong><br />
+      <strong class="text-zsblue-dark">ZS Lending Network</strong> &bull; Powered by NEXA Mortgage, LLC (NMLS #1660690) &bull; zslendingnetwork.com<br />
+      NJ Branch: 53 Frontage Road, First Floor, Office #127, Hampton, NJ 08827 (Branch NMLS #2718085) &bull; Corporate: 5559 S Sossaman Rd, Bldg #1, Ste #101, Mesa, AZ 85212 (NMLS #1660690)<br />
+      Equal Housing Opportunity &bull; Equal Housing Lender &bull; nmlsconsumeraccess.org &bull; Internal MLO Worksheet — Not a commitment to lend.
+    </div>
+
+    <!-- Branded Compliant Footer -->
+    <footer class="zs-footer-bg border-t-2 border-zsgreen text-slate-200 py-6 mt-8 no-print shadow-inner">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2 text-xs">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pb-2 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <img src="ZS_LENDING_icon_transparent_square.png" alt="ZS Lending Network" class="h-7 w-auto" onerror="this.style.display='none'" />
+            <div>
+              <span class="font-extrabold text-blue-400">ZS Lending</span> <span class="font-extrabold text-emerald-400">Network</span>
+              <span class="text-[10px] text-slate-400 block leading-tight">Powered by NEXA Mortgage, LLC (NMLS #1660690)</span>
+            </div>
+          </div>
+          <div class="text-slate-300 font-medium text-[11px]">
+            &mdash; Connecting You to the Right Mortgage &mdash;
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400 leading-relaxed text-center sm:text-left">
+          <strong class="text-white">Md Wali Ullah</strong>, MLO NMLS #2519090 &middot; Branch NMLS #2718085 &middot; Corporate NMLS #1660690 &middot; Equal Housing Opportunity &middot; Equal Housing Lender &middot; <a href="https://www.nmlsconsumeraccess.org" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">nmlsconsumeraccess.org</a><br />
+          Internal MLO estimation worksheet only. Not a commitment to lend. Passcode is stored locally in this browser session.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================
+    // 4-DIGIT CHANGEABLE PASSCODE GATE (SHA-256 Hashed)
+    // =========================================================
+    const DEFAULT_PIN_HASH = 'c4876de490dcf38b74d6c0d4f120cf01126c3d6a3a49b93ec81caae38ea1497e';
+    const PIN_STORAGE_KEY = 'zs_tool_custom_pin_hash';
+    const SESSION_KEY = 'zs_tool_unlocked';
+
+    async function hashPin(pin) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function getActivePinHash() {
+      return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN_HASH;
+    }
+
+    function checkSession() {
+      if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+        unlockUI();
+      } else {
+        setTimeout(() => {
+          const inp = document.getElementById('pinInput');
+          if (inp) inp.focus();
+        }, 100);
+      }
+    }
+
+    async function verifyPin(e) {
+      e.preventDefault();
+      const input = document.getElementById('pinInput');
+      const err = document.getElementById('pinError');
+      const card = document.getElementById('pinCard');
+
+      const enteredHash = await hashPin(input.value);
+      if (enteredHash === getActivePinHash()) {
+        sessionStorage.setItem(SESSION_KEY, 'true');
+        err.classList.add('hidden');
+        unlockUI();
+      } else {
+        err.classList.remove('hidden');
+        input.value = '';
+        input.focus();
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      }
+    }
+
+    async function changePinPrompt() {
+      const current = prompt('Enter your CURRENT 4-digit passcode:');
+      if (current === null) return;
+      const currentHash = await hashPin(current);
+      if (currentHash !== getActivePinHash()) {
+        showToast('Incorrect current passcode.');
+        return;
+      }
+      const next = prompt('Enter your NEW 4-digit passcode:');
+      if (next === null) return;
+      if (!/^\d{4}$/.test(next)) {
+        showToast('Passcode must be exactly 4 digits.');
+        return;
+      }
+      const nextHash = await hashPin(next);
+      localStorage.setItem(PIN_STORAGE_KEY, nextHash);
+      showToast('Passcode updated for this browser!');
+    }
+
+    function unlockUI() {
+      document.getElementById('pinGate').classList.add('hidden');
+      document.getElementById('appWrapper').classList.remove('hidden');
+    }
+
+    function lockTool() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById('appWrapper').classList.add('hidden');
+      document.getElementById('pinGate').classList.remove('hidden');
+      const input = document.getElementById('pinInput');
+      input.value = '';
+      setTimeout(() => input.focus(), 100);
+    }
+
+    // =========================================================
+    // SHARED HELPERS & HTML ESCAPING
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmt(num) {
+      const val = Number(num) || 0;
+      const sign = val < 0 ? '-' : '';
+      return sign + '$' + Math.abs(val).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    // =========================================================
+    // DYNAMIC BORROWERS MANAGEMENT
+    // =========================================================
+    const BORROWER_COLORS = [
+      { dot: 'bg-blue-400', badge: 'bg-zsblue-soft text-zsblue-dark', ring: 'border-zsblue bg-zsblue-soft/60', activeBtn: 'bg-zsblue-dark text-white' },
+      { dot: 'bg-emerald-400', badge: 'bg-zsgreen-soft text-zsgreen-dark', ring: 'border-zsgreen bg-zsgreen-soft/60', activeBtn: 'bg-zsgreen-dark text-white' },
+      { dot: 'bg-indigo-400', badge: 'bg-indigo-50 text-indigo-800', ring: 'border-indigo-500 bg-indigo-50/70', activeBtn: 'bg-indigo-700 text-white' },
+      { dot: 'bg-amber-400', badge: 'bg-amber-50 text-amber-800', ring: 'border-amber-500 bg-amber-50/70', activeBtn: 'bg-amber-600 text-white' },
+      { dot: 'bg-teal-400', badge: 'bg-teal-50 text-teal-800', ring: 'border-teal-500 bg-teal-50/70', activeBtn: 'bg-teal-700 text-white' }
+    ];
+
+    let nextBorrowerSeq = 3;
+    let borrowers = [
+      { id: 'b1', name: 'Borrower 1', manualDtiIncome: '' },
+      { id: 'b2', name: 'Co-Borrower', manualDtiIncome: '' }
+    ];
+    let activeBorrowerId = 'b1';
+
+    function getBorrowerColor(idx) {
+      return BORROWER_COLORS[idx % BORROWER_COLORS.length];
+    }
+
+    function getBorrowerById(id) {
+      return borrowers.find(b => b.id === id) || borrowers[0];
+    }
+
+    function addBorrower() {
+      const id = 'b' + Date.now() + '_' + nextBorrowerSeq;
+      const defaultName = 'Co-Borrower ' + (borrowers.length);
+      borrowers.push({ id, name: defaultName, manualDtiIncome: '' });
+      nextBorrowerSeq++;
+      activeBorrowerId = id;
+      renderBorrowers();
+      renderIncomeSummary();
+      renderDTIBorrowerInputs();
+      recalcDTI();
+      showToast(`Added "${defaultName}"`);
+    }
+
+    function removeBorrower(id) {
+      if (borrowers.length <= 1) {
+        showToast('At least one borrower is required.');
+        return;
+      }
+      const b = getBorrowerById(id);
+      borrowers = borrowers.filter(x => x.id !== id);
+      incomeItems = incomeItems.filter(i => i.borrowerId !== id);
+      if (activeBorrowerId === id) {
+        activeBorrowerId = borrowers[0].id;
+      }
+      renderBorrowers();
+      renderIncomeSummary();
+      renderDTIBorrowerInputs();
+      recalcDTI();
+      showToast(`Removed "${b.name}"`);
+    }
+
+    function selectActiveBorrower(id) {
+      if (activeBorrowerId === id) return;
+      activeBorrowerId = id;
+      borrowers.forEach((b, idx) => {
+        const col = getBorrowerColor(idx);
+        const isActive = b.id === activeBorrowerId;
+        const card = document.getElementById('bCard_' + b.id);
+        const btn = document.getElementById('bBtn_' + b.id);
+        if (card) {
+          card.className = 'flex items-center gap-2 p-2 rounded-xl border-2 transition ' + (isActive ? col.ring : 'border-zsborder bg-zsbg');
+        }
+        if (btn) {
+          btn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0 flex items-center gap-1.5 transition ' + (isActive ? col.activeBtn + ' shadow-sm' : 'bg-white text-slate-600 border border-zsborder hover:text-zsblue-dark');
+          const lbl = btn.querySelector('.b-status-lbl');
+          if (lbl) lbl.textContent = isActive ? 'Active' : 'Select';
+        }
+      });
+      updateAddButtons();
+    }
+
+    function updateBorrowerName(id, val) {
+      const b = borrowers.find(x => x.id === id);
+      if (!b) return;
+      b.name = val;
+      updateAddButtons();
+      renderIncomeSummary();
+      const dtiLabel = document.getElementById('dtiLbl_' + id);
+      if (dtiLabel) {
+        dtiLabel.textContent = (b.name.trim() || 'Borrower') + ' ($/mo)';
+      }
+    }
+
+    function updateAddButtons() {
+      const active = getBorrowerById(activeBorrowerId);
+      const label = (active && active.name.trim()) ? active.name.trim() : 'Borrower';
+      document.querySelectorAll('.add-owner-btn').forEach(btn => {
+        btn.textContent = `+ Add to ${label}`;
+      });
+    }
+
+    function renderBorrowers() {
+      const wrap = document.getElementById('borrowerSelectorList');
+      if (!wrap) return;
+
+      wrap.innerHTML = borrowers.map((b, idx) => {
+        const col = getBorrowerColor(idx);
+        const isActive = b.id === activeBorrowerId;
+        const canDelete = borrowers.length > 1;
+        return `
+          <div id="bCard_${b.id}" class="flex items-center gap-2 p-2 rounded-xl border-2 transition ${isActive ? col.ring : 'border-zsborder bg-zsbg'}">
+            <button
+              id="bBtn_${b.id}"
+              type="button"
+              onclick="selectActiveBorrower('${b.id}')"
+              title="Select as active borrower"
+              class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0 flex items-center gap-1.5 transition ${isActive ? col.activeBtn + ' shadow-sm' : 'bg-white text-slate-600 border border-zsborder hover:text-zsblue-dark'}"
+            >
+              <span class="w-2 h-2 rounded-full ${col.dot}"></span>
+              <span class="b-status-lbl">${isActive ? 'Active' : 'Select'}</span>
+            </button>
+            <input
+              type="text"
+              value="${escapeHtml(b.name)}"
+              placeholder="Borrower name"
+              oninput="updateBorrowerName('${b.id}', this.value)"
+              onfocus="selectActiveBorrower('${b.id}')"
+              class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-zsborder bg-white text-xs font-bold text-zsblue-dark focus:ring-2 focus:ring-zsblue outline-none"
+            />
+            ${canDelete ? `
+              <button
+                type="button"
+                onclick="removeBorrower('${b.id}')"
+                title="Remove borrower"
+                class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      updateAddButtons();
+    }
+
+    function renderDTIBorrowerInputs() {
+      const wrap = document.getElementById('dtiBorrowerInputs');
+      if (!wrap) return;
+
+      wrap.innerHTML = borrowers.map((b, idx) => {
+        const displayName = b.name.trim() || 'Borrower';
+        const col = getBorrowerColor(idx);
+        return `
+          <div>
+            <label id="dtiLbl_${b.id}" class="block text-xs font-bold text-zsblue-dark mb-1.5 flex items-center gap-1.5 truncate">
+              <span class="w-2 h-2 rounded-full ${col.dot} shrink-0"></span>
+              <span class="truncate">${escapeHtml(displayName)} ($/mo)</span>
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm font-semibold">$</span>
+              <input
+                id="dtiInc_${b.id}"
+                type="number"
+                step="0.01"
+                min="0"
+                value="${b.manualDtiIncome}"
+                placeholder="0.00"
+                oninput="onDtiManualIncome('${b.id}', this.value)"
+                class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-zsborder bg-zsbg text-sm font-semibold focus:ring-2 focus:ring-zsblue focus:bg-white outline-none transition"
+              />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onDtiManualIncome(id, val) {
+      const b = borrowers.find(x => x.id === id);
+      if (b) b.manualDtiIncome = val;
+      recalcDTI();
+    }
+
+    // =========================================================
+    // SHARED PROGRAM CONFIG & VIEW SWITCHER
+    // =========================================================
+    const PROGRAMS = {
+      CONV: {
+        name: 'Conventional (Fannie Mae / Freddie Mac)',
+        grossUp: 25,
+        std: 45,
+        max: 50,
+        midMark: '45%',
+        banner: '<span class="font-bold">Conventional Guidelines:</span> Non-taxable gross-up defaults to <strong>25%</strong>. Standard back-end DTI up to <strong>45%</strong> (up to <strong>50%</strong> with DU/LPA approval &amp; strong compensating factors).'
+      },
+      FHA: {
+        name: 'FHA',
+        grossUp: 15,
+        std: 43,
+        max: 56.99,
+        midMark: '43%',
+        banner: '<span class="font-bold">FHA Guidelines:</span> Non-taxable gross-up defaults to <strong>15%</strong> (or higher actual tax rate). Standard DTI benchmark <strong>31% / 43%</strong>, frequently approved up to <strong>56.99%</strong> with TOTAL Scorecard.'
+      },
+      VA: {
+        name: 'VA',
+        grossUp: 25,
+        std: 41,
+        max: 60,
+        midMark: '41%',
+        banner: '<span class="font-bold">VA Guidelines:</span> Standard DTI benchmark <strong>41%</strong> (no hard cap if residual income is met). Non-taxable gross-up defaults to <strong>25%</strong>.'
+      },
+      USDA: {
+        name: 'USDA',
+        grossUp: 25,
+        std: 41,
+        max: 44,
+        midMark: '41%',
+        banner: '<span class="font-bold">USDA Guidelines:</span> Standard DTI benchmark <strong>29% / 41%</strong> (up to <strong>44%</strong> with GUS approval &amp; compensating factors).'
+      }
+    };
+
+    let activeProgram = 'CONV';
+
+    function switchMainView(view) {
+      const vInc = document.getElementById('view-income');
+      const vDti = document.getElementById('view-dti');
+      const btnInc = document.getElementById('navBtnIncome');
+      const btnDti = document.getElementById('navBtnDTI');
+
+      if (view === 'income') {
+        vInc.classList.remove('hidden');
+        vDti.classList.add('hidden');
+        btnInc.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all bg-zsblue-dark text-white shadow-sm';
+        btnDti.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all text-slate-600 hover:text-zsblue-dark';
+      } else {
+        vInc.classList.add('hidden');
+        vDti.classList.remove('hidden');
+        btnDti.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all bg-zsblue-dark text-white shadow-sm';
+        btnInc.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all text-slate-600 hover:text-zsblue-dark';
+        syncIncomeToDTI(false);
+        renderDTIBorrowerInputs();
+        recalcDTI();
+      }
+    }
+
+    function setProgram(code) {
+      activeProgram = code;
+      ['CONV', 'FHA', 'VA', 'USDA'].forEach(p => {
+        const btn = document.getElementById('btnProg' + p);
+        btn.className = (p === code)
+          ? 'flex-1 lg:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-zsblue-dark shadow-sm'
+          : 'flex-1 lg:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-zsblue-dark';
+      });
+
+      const cfg = PROGRAMS[code];
+      document.querySelectorAll('.prog-badge').forEach(el => el.textContent = code);
+      document.getElementById('barMidMark').textContent = cfg.midMark;
+      document.getElementById('programBannerText').innerHTML = cfg.banner;
+      document.getElementById('grossUpDefaultLabel').textContent = cfg.grossUp + '%';
+      document.getElementById('grossUpProgramLabel').textContent = cfg.name;
+      document.getElementById('otherGrossUpPct').value = cfg.grossUp;
+
+      calcOther();
+      recalcDTI();
+    }
+
+    // =========================================================
+    // TOOL 1: QUALIFYING INCOME CALCULATOR
+    // =========================================================
+    let incomeItems = [];
+    let currentCalc = {
+      w2: { amount: 0, note: '' },
+      variable: { amount: 0, note: '' },
+      se: { amount: 0, note: '' },
+      other: { amount: 0, note: '' },
+      rental: { amount: 0, note: '' }
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-zsblue-soft hover:text-zsblue-dark';
+      });
+      document.getElementById('tab-' + tabId).className = 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-zsblue-dark text-white shadow-sm border-b-2 border-zsgreen-bright';
+    }
+
+    function calcW2() {
+      const freq = document.getElementById('w2Freq').value;
+      const amount = parseFloat(document.getElementById('w2Amount').value) || 0;
+      const hours = parseFloat(document.getElementById('w2Hours').value) || 40;
+      const hoursWrap = document.getElementById('w2HoursWrap');
+      const amountLabel = document.getElementById('w2AmountLabel');
+
+      let monthly = 0, formula = '';
+      if (freq === 'hourly') {
+        hoursWrap.classList.remove('hidden');
+        amountLabel.textContent = 'Hourly Rate ($)';
+        monthly = (amount * hours * 52) / 12;
+        formula = `Formula: (${fmt(amount)} × ${hours} hrs × 52) ÷ 12`;
+      } else {
+        hoursWrap.classList.add('hidden');
+        if (freq === 'annual') { amountLabel.textContent = 'Annual Gross Salary ($)'; monthly = amount / 12; formula = `Formula: ${fmt(amount)} ÷ 12`; }
+        else if (freq === 'monthly') { amountLabel.textContent = 'Monthly Gross Pay ($)'; monthly = amount; formula = `Formula: Monthly Gross (${fmt(amount)})`; }
+        else if (freq === 'semimonthly') { amountLabel.textContent = 'Semi-Monthly Gross Pay ($)'; monthly = (amount * 24) / 12; formula = `Formula: (${fmt(amount)} × 24) ÷ 12`; }
+        else if (freq === 'biweekly') { amountLabel.textContent = 'Bi-Weekly Gross Pay ($)'; monthly = (amount * 26) / 12; formula = `Formula: (${fmt(amount)} × 26) ÷ 12`; }
+        else if (freq === 'weekly') { amountLabel.textContent = 'Weekly Gross Pay ($)'; monthly = (amount * 52) / 12; formula = `Formula: (${fmt(amount)} × 52) ÷ 12`; }
+      }
+
+      const ytd = parseFloat(document.getElementById('w2Ytd').value);
+      const months = parseFloat(document.getElementById('w2Months').value);
+      const warn = document.getElementById('w2YtdWarning');
+      if (ytd > 0 && months > 0 && monthly > 0) {
+        const ytdMonthly = ytd / months;
+        const diffPct = ((ytdMonthly - monthly) / monthly) * 100;
+        warn.classList.remove('hidden');
+        if (diffPct < -5) {
+          warn.className = 'text-xs rounded-lg p-3 border bg-amber-50 border-amber-200 text-amber-900';
+          warn.innerHTML = `<strong>Heads up:</strong> YTD monthly pace is <strong>${fmt(ytdMonthly)}/mo</strong>, which is <strong>${Math.abs(diffPct).toFixed(1)}% below</strong> stated base pay (${fmt(monthly)}/mo).`;
+        } else {
+          warn.className = 'text-xs rounded-lg p-3 border bg-zsgreen-soft border-zsgreen/30 text-zsgreen-dark';
+          warn.innerHTML = `<strong>YTD Verified:</strong> YTD monthly pace (${fmt(ytdMonthly)}/mo) supports stated base pay (${fmt(monthly)}/mo).`;
+        }
+      } else { warn.classList.add('hidden'); }
+
+      document.getElementById('w2Result').textContent = fmt(monthly);
+      document.getElementById('w2Formula').textContent = formula;
+      currentCalc.w2 = { amount: monthly, note: `${freq.charAt(0).toUpperCase() + freq.slice(1)} base` };
+    }
+    function addW2() {
+      if (currentCalc.w2.amount <= 0) { showToast('Enter a valid base pay amount first.'); return; }
+      addItem(document.getElementById('w2Label').value.trim() || 'W-2 Fixed Base Income', 'W-2 Base', currentCalc.w2.amount, currentCalc.w2.note);
+    }
+
+    function calcVariable() {
+      const ytd = parseFloat(document.getElementById('varYtd').value) || 0;
+      const months = parseFloat(document.getElementById('varMonths').value) || 0;
+      const y1 = parseFloat(document.getElementById('varYear1').value) || 0;
+      const y2 = parseFloat(document.getElementById('varYear2').value) || 0;
+
+      const ytdMonthly = (ytd > 0 && months > 0) ? (ytd / months) : 0;
+      const avg1Yr = (y1 > 0 && months > 0) ? ((y1 + ytd) / (12 + months)) : 0;
+      const avg2Yr = (y1 > 0 && y2 > 0 && months > 0) ? ((y1 + y2 + ytd) / (24 + months)) : 0;
+
+      document.getElementById('varAvgYtd').textContent = fmt(ytdMonthly);
+      document.getElementById('varAvg1Yr').textContent = avg1Yr > 0 ? fmt(avg1Yr) : '—';
+      document.getElementById('varAvg2Yr').textContent = avg2Yr > 0 ? fmt(avg2Yr) : '—';
+
+      const banner = document.getElementById('varTrendBanner');
+      let result = 0, note = '';
+      if (ytd === 0 && y1 === 0) { banner.classList.add('hidden'); note = 'Enter earnings above to analyze trend & average.'; }
+      else if (y1 > 0 && ytdMonthly > 0) {
+        const y1Monthly = y1 / 12;
+        if (ytdMonthly < y1Monthly * 0.99) {
+          result = ytdMonthly;
+          note = 'Declining trend — using lower YTD monthly average per agency guidelines.';
+          banner.classList.remove('hidden');
+          banner.className = 'rounded-xl p-3.5 text-xs border bg-rose-50 border-rose-200 text-rose-900';
+          banner.innerHTML = `<strong>Declining Trend Detected:</strong> YTD pace (${fmt(ytdMonthly)}/mo) is lower than prior year (${fmt(y1Monthly)}/mo). Using lower YTD monthly average.`;
+        } else {
+          const candidates = [avg1Yr]; if (avg2Yr > 0) candidates.push(avg2Yr);
+          result = Math.min(...candidates);
+          note = avg2Yr > 0 ? 'Increasing/stable — conservative lower of 2-Yr+YTD and 1-Yr+YTD average.' : 'Increasing/stable — 1-Yr + YTD average.';
+          banner.classList.remove('hidden');
+          banner.className = 'rounded-xl p-3.5 text-xs border bg-zsgreen-soft border-zsgreen/30 text-zsgreen-dark';
+          banner.innerHTML = `<strong>Stable / Increasing Trend:</strong> YTD pace (${fmt(ytdMonthly)}/mo) meets or exceeds prior year (${fmt(y1Monthly)}/mo).`;
+        }
+      } else if (ytdMonthly > 0) { result = ytdMonthly; note = 'YTD-only average.'; banner.classList.add('hidden'); }
+
+      document.getElementById('varResult').textContent = fmt(result);
+      document.getElementById('varNote').textContent = note;
+      currentCalc.variable = { amount: result, note };
+    }
+    function addVariable() {
+      if (currentCalc.variable.amount <= 0) { showToast('Enter variable income figures first.'); return; }
+      addItem(document.getElementById('varLabel').value.trim() || 'Variable Income (OT/Bonus/Comm)', 'Variable', currentCalc.variable.amount, currentCalc.variable.note);
+    }
+
+    function calcSE() {
+      const y1Total = (parseFloat(document.getElementById('seY1Net').value)||0) + (parseFloat(document.getElementById('seY1Dep').value)||0) + (parseFloat(document.getElementById('seY1Depl').value)||0) + (parseFloat(document.getElementById('seY1Home').value)||0) + (parseFloat(document.getElementById('seY1Mile').value)||0) - (parseFloat(document.getElementById('seY1Meals').value)||0);
+      const y2RawNet = document.getElementById('seY2Net').value;
+      const y2Dep = parseFloat(document.getElementById('seY2Dep').value)||0, y2Depl = parseFloat(document.getElementById('seY2Depl').value)||0, y2Home = parseFloat(document.getElementById('seY2Home').value)||0, y2Mile = parseFloat(document.getElementById('seY2Mile').value)||0, y2Meals = parseFloat(document.getElementById('seY2Meals').value)||0;
+      const y2Total = (parseFloat(y2RawNet)||0) + y2Dep + y2Depl + y2Home + y2Mile - y2Meals;
+      const hasY2 = y2RawNet !== '' || y2Dep > 0 || y2Depl > 0 || y2Home > 0 || y2Mile > 0 || y2Meals > 0;
+
+      document.getElementById('seY1Total').textContent = fmt(y1Total);
+      document.getElementById('seY2Total').textContent = hasY2 ? fmt(y2Total) : '—';
+
+      const banner = document.getElementById('seTrendBanner');
+      let monthly = 0, note = '';
+      if (hasY2) {
+        if (y1Total < y2Total) {
+          monthly = y1Total / 12; note = 'Declining trend — using Year 1 ÷ 12.';
+          banner.classList.remove('hidden'); banner.className = 'rounded-xl p-3.5 text-xs border bg-rose-50 border-rose-200 text-rose-900';
+          banner.innerHTML = `<strong>Declining Business Income:</strong> Year 1 (${fmt(y1Total)}) is less than Year 2 (${fmt(y2Total)}). Using Year 1 ÷ 12.`;
+        } else {
+          monthly = (y1Total + y2Total) / 24; note = '2-year average: (Year 1 + Year 2) ÷ 24.';
+          banner.classList.remove('hidden'); banner.className = 'rounded-xl p-3.5 text-xs border bg-zsgreen-soft border-zsgreen/30 text-zsgreen-dark';
+          banner.innerHTML = `<strong>Increasing / Stable Business Income:</strong> Averaging both years over 24 months.`;
+        }
+      } else { monthly = y1Total / 12; note = '1-year Schedule C calculation (Year 1 ÷ 12).'; banner.classList.add('hidden'); }
+
+      document.getElementById('seResult').textContent = fmt(monthly);
+      document.getElementById('seNote').textContent = note;
+      currentCalc.se = { amount: monthly, note };
+    }
+    function addSE() {
+      if (currentCalc.se.amount === 0) { showToast('Enter Schedule C figures first.'); return; }
+      addItem(document.getElementById('seLabel').value.trim() || 'Self-Employed (Schedule C)', 'Sch C', currentCalc.se.amount, currentCalc.se.note);
+    }
+
+    function calcOther() {
+      const amount = parseFloat(document.getElementById('otherAmount').value) || 0;
+      const isNonTax = document.getElementById('otherNonTax').checked;
+      const overrideWrap = document.getElementById('otherOverrideWrap');
+      const pct = parseFloat(document.getElementById('otherGrossUpPct').value) || PROGRAMS[activeProgram].grossUp;
+
+      let result = amount, formula = 'Standard monthly amount (no gross-up).';
+      if (isNonTax) { overrideWrap.classList.remove('hidden'); result = amount * (1 + pct / 100); formula = `Grossed up ${pct}%: ${fmt(amount)} × ${(1 + pct / 100).toFixed(2)}`; }
+      else { overrideWrap.classList.add('hidden'); }
+
+      document.getElementById('otherResult').textContent = fmt(result);
+      document.getElementById('otherFormula').textContent = formula;
+      currentCalc.other = { amount: result, note: isNonTax ? `Grossed up ${pct}%` : 'Standard' };
+    }
+    function addOther() {
+      if (currentCalc.other.amount <= 0) { showToast('Enter a valid monthly amount first.'); return; }
+      addItem(document.getElementById('otherType').value, 'Other', currentCalc.other.amount, currentCalc.other.note);
+    }
+
+    function calcRental() {
+      const gross = parseFloat(document.getElementById('rentGross').value) || 0;
+      const pitia = parseFloat(document.getElementById('rentPitia').value) || 0;
+      const adjusted = gross * 0.75;
+      const net = adjusted - pitia;
+
+      document.getElementById('rent75').textContent = fmt(adjusted);
+      const statusEl = document.getElementById('rentStatus');
+      if (gross === 0 && pitia === 0) { statusEl.textContent = '—'; statusEl.className = 'text-base font-extrabold text-slate-700 mt-0.5'; }
+      else if (net >= 0) { statusEl.textContent = 'Net Positive Income'; statusEl.className = 'text-base font-extrabold text-zsgreen-dark mt-0.5'; }
+      else { statusEl.textContent = 'Net Rental Loss'; statusEl.className = 'text-base font-extrabold text-rose-600 mt-0.5'; }
+
+      document.getElementById('rentResult').textContent = fmt(net);
+      document.getElementById('rentFormula').textContent = `(${fmt(gross)} × 0.75) − ${fmt(pitia)} = ${fmt(net)}`;
+      currentCalc.rental = { amount: net, note: `75% of ${fmt(gross)} − ${fmt(pitia)} PITIA` };
+    }
+    function addRental() {
+      if (parseFloat(document.getElementById('rentGross').value||0) === 0 && parseFloat(document.getElementById('rentPitia').value||0) === 0) { showToast('Enter gross rent or PITIA first.'); return; }
+      addItem(document.getElementById('rentLabel').value.trim() || 'Rental Property (75% Rule)', 'Rental', currentCalc.rental.amount, currentCalc.rental.note);
+    }
+
+    function addItem(label, category, amount, note) {
+      const b = getBorrowerById(activeBorrowerId);
+      incomeItems.push({
+        id: Date.now() + Math.random(),
+        label,
+        category,
+        amount,
+        note,
+        borrowerId: b.id
+      });
+      renderIncomeSummary();
+      syncIncomeToDTI(false);
+      showToast(`Added "${label}" to ${b.name.trim() || 'Borrower'}`);
+    }
+
+    function removeItem(id) {
+      incomeItems = incomeItems.filter(i => i.id !== id);
+      renderIncomeSummary();
+      syncIncomeToDTI(false);
+    }
+
+    function clearAllItems() {
+      incomeItems = [];
+      borrowers.forEach(b => b.manualDtiIncome = '');
+      renderIncomeSummary();
+      renderDTIBorrowerInputs();
+      recalcDTI();
+      showToast('Cleared all income items');
+    }
+
+    function renderIncomeSummary() {
+      const subWrap = document.getElementById('borrowerSubtotalsList');
+      const list = document.getElementById('incomeList');
+
+      let grandTotal = 0;
+      let subHtml = '';
+      let groupsHtml = '';
+
+      borrowers.forEach((b, idx) => {
+        const col = getBorrowerColor(idx);
+        const items = incomeItems.filter(i => i.borrowerId === b.id);
+        const sub = items.reduce((s, i) => s + i.amount, 0);
+        grandTotal += sub;
+        const displayName = escapeHtml(b.name.trim() || 'Borrower');
+
+        subHtml += `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-200 flex items-center gap-1.5 truncate">
+              <span class="w-2 h-2 rounded-full ${col.dot} shrink-0"></span>
+              <span class="truncate">${displayName}:</span>
+            </span>
+            <span class="font-bold text-white shrink-0">${fmt(sub)}/mo</span>
+          </div>
+        `;
+
+        if (items.length > 0) {
+          const rowsHtml = items.map(item => `
+            <div class="bg-zsbg border border-zsborder rounded-xl p-3 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-zsblue-soft text-zsblue shrink-0">${escapeHtml(item.category)}</span>
+                  <p class="text-xs font-bold text-zsblue-dark truncate">${escapeHtml(item.label)}</p>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">${escapeHtml(item.note)}</p>
+              </div>
+              <div class="text-right shrink-0 flex flex-col items-end">
+                <span class="text-sm font-extrabold ${item.amount < 0 ? 'text-rose-600' : 'text-zsblue-dark'}">${fmt(item.amount)}</span>
+                <button onclick="removeItem(${item.id})" class="text-[11px] font-semibold text-slate-400 hover:text-rose-600 mt-0.5 no-print">Remove</button>
+              </div>
+            </div>
+          `).join('');
+
+          groupsHtml += `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between px-1">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${col.badge}">
+                  <span class="w-1.5 h-1.5 rounded-full ${col.dot}"></span>
+                  ${displayName} (${items.length})
+                </span>
+                <span class="text-xs font-extrabold text-zsblue-dark">${fmt(sub)}/mo</span>
+              </div>
+              <div class="space-y-2">${rowsHtml}</div>
+            </div>
+          `;
+        }
+      });
+
+      subWrap.innerHTML = subHtml;
+      document.getElementById('totalMonthly').textContent = fmt(grandTotal);
+      document.getElementById('totalAnnual').textContent = fmt(grandTotal * 12) + ' / yr';
+      document.getElementById('itemCount').textContent = incomeItems.length;
+
+      if (incomeItems.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 px-4 rounded-xl border border-dashed border-zsborder bg-zsbg"><p class="text-xs font-semibold text-slate-500">No income sources added yet.</p><p class="text-[11px] text-slate-400 mt-1">Select a borrower above, calculate an income type, and click <strong>"+ Add"</strong>.</p></div>`;
+      } else {
+        list.innerHTML = groupsHtml;
+      }
+    }
+
+    function syncIncomeToDTI(showMsg) {
+      let syncedAny = false;
+      borrowers.forEach(b => {
+        const items = incomeItems.filter(i => i.borrowerId === b.id);
+        if (items.length > 0) {
+          const sub = items.reduce((s, i) => s + i.amount, 0);
+          b.manualDtiIncome = sub.toFixed(2);
+          syncedAny = true;
+        }
+      });
+      renderDTIBorrowerInputs();
+      recalcDTI();
+      if (showMsg) {
+        showToast(syncedAny ? 'Synced borrower income to DTI!' : 'Add income items in tab 1 first.');
+      }
+    }
+
+    function copyIncomeSummary() {
+      if (incomeItems.length === 0) { showToast('Add at least one income source before copying.'); return; }
+      let grandTotal = 0;
+      let text = `QUALIFYING INCOME SUMMARY (${PROGRAMS[activeProgram].name})\n--------------------------------------------------\n`;
+      borrowers.forEach(b => {
+        const items = incomeItems.filter(i => i.borrowerId === b.id);
+        if (items.length === 0) return;
+        const sub = items.reduce((s, i) => s + i.amount, 0);
+        grandTotal += sub;
+        text += `${(b.name.trim() || 'Borrower').toUpperCase()} (${fmt(sub)}/mo):\n`;
+        items.forEach(i => {
+          text += `  • [${i.category}] ${i.label}: ${fmt(i.amount)}/mo (${i.note})\n`;
+        });
+        text += `\n`;
+      });
+      text += `--------------------------------------------------\nCOMBINED MONTHLY QUALIFYING INCOME: ${fmt(grandTotal)}\nANNUALIZED QUALIFYING INCOME: ${fmt(grandTotal * 12)}\n`;
+      copyText(text, 'Income summary copied to clipboard!');
+    }
+
+    // =========================================================
+    // TOOL 2: DTI CALCULATOR
+    // =========================================================
+    let debts = [];
+
+    function addDebt() {
+      const cat = document.getElementById('debtCat').value;
+      const labelInput = document.getElementById('debtLabel');
+      const amtInput = document.getElementById('debtAmt');
+      const amount = parseFloat(amtInput.value) || 0;
+      if (amount <= 0) { showToast('Enter a valid monthly payment.'); return; }
+      const label = labelInput.value.trim() || cat;
+      debts.push({ id: Date.now() + Math.random(), cat, label, amount });
+      labelInput.value = ''; amtInput.value = '';
+      renderDebts(); recalcDTI(); showToast(`Added "${label}"`);
+    }
+    function removeDebt(id) { debts = debts.filter(d => d.id !== id); renderDebts(); recalcDTI(); }
+    function clearDebts() { debts = []; renderDebts(); recalcDTI(); showToast('Cleared all liabilities'); }
+
+    function renderDebts() {
+      const list = document.getElementById('debtList');
+      if (debts.length === 0) {
+        list.innerHTML = `<div class="text-center py-6 px-4 rounded-xl border border-dashed border-zsborder bg-zsbg/60"><p class="text-xs font-semibold text-slate-500">No monthly liabilities added yet.</p></div>`;
+        return;
+      }
+      list.innerHTML = debts.map(d => `
+        <div class="bg-zsbg border border-zsborder rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-zsblue-soft text-zsblue shrink-0">${escapeHtml(d.cat)}</span>
+            <p class="text-xs font-bold text-zsblue-dark truncate">${escapeHtml(d.label)}</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-sm font-extrabold text-zsblue-dark">${fmt(d.amount)}/mo</span>
+            <button onclick="removeDebt(${d.id})" class="text-[11px] font-semibold text-slate-400 hover:text-rose-600 no-print">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getVal(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+    function recalcDTI() {
+      const borrowerIncSum = borrowers.reduce((sum, b) => {
+        const el = document.getElementById('dtiInc_' + b.id);
+        const val = el ? (parseFloat(el.value) || 0) : (parseFloat(b.manualDtiIncome) || 0);
+        return sum + Math.max(0, val);
+      }, 0);
+      const totalIncome = borrowerIncSum + getVal('incOther');
+      const totalHousing = getVal('hPI') + getVal('hTax') + getVal('hIns') + getVal('hMI') + getVal('hHOA') + getVal('hOther');
+      const totalDebts = debts.reduce((s, d) => s + d.amount, 0);
+      const totalOblig = totalHousing + totalDebts;
+      const residual = totalIncome - totalOblig;
+      const front = totalIncome > 0 ? (totalHousing / totalIncome) * 100 : 0;
+      const back = totalIncome > 0 ? (totalOblig / totalIncome) * 100 : 0;
+
+      document.getElementById('sectionIncomeTotal').textContent = fmt(totalIncome) + ' / mo';
+      document.getElementById('sectionHousingTotal').textContent = fmt(totalHousing) + ' / mo';
+      document.getElementById('sectionDebtTotal').textContent = fmt(totalDebts) + ' / mo';
+      document.getElementById('frontEndDTI').textContent = front.toFixed(2) + '%';
+      document.getElementById('backEndDTI').textContent = back.toFixed(2) + '%';
+      document.getElementById('sumIncome').textContent = fmt(totalIncome);
+      document.getElementById('sumHousing').textContent = fmt(totalHousing);
+      document.getElementById('sumDebts').textContent = fmt(totalDebts);
+      document.getElementById('sumTotalOblig').textContent = fmt(totalOblig);
+      document.getElementById('sumResidual').textContent = fmt(residual);
+
+      const bar = document.getElementById('dtiBar');
+      const badge = document.getElementById('statusBadge');
+      const cfg = PROGRAMS[activeProgram];
+      bar.style.width = Math.min(100, (back / 60) * 100).toFixed(1) + '%';
+
+      if (totalIncome <= 0) {
+        bar.className = 'h-full rounded-full bg-zsgreen-bright transition-all duration-300';
+        badge.className = 'inline-block mt-2 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 text-emerald-200';
+        badge.textContent = 'Enter Income & Obligations';
+      } else if (back <= cfg.std) {
+        bar.className = 'h-full rounded-full bg-zsgreen-bright transition-all duration-300';
+        badge.className = 'inline-block mt-2 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-200';
+        badge.textContent = `Within Standard ${activeProgram} Guideline (≤${cfg.std}%)`;
+      } else if (back <= cfg.max) {
+        bar.className = 'h-full rounded-full bg-amber-400 transition-all duration-300';
+        badge.className = 'inline-block mt-2 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-400/25 text-amber-200';
+        badge.textContent = `Needs AUS / Compensating Factors`;
+      } else {
+        bar.className = 'h-full rounded-full bg-rose-500 transition-all duration-300';
+        badge.className = 'inline-block mt-2 text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/30 text-rose-200';
+        badge.textContent = `Above Typical ${activeProgram} Guideline`;
+      }
+    }
+
+    function copyDTISummary() {
+      const otherInc = getVal('incOther');
+      let totalIncome = otherInc;
+      let bLines = '';
+      borrowers.forEach(b => {
+        const el = document.getElementById('dtiInc_' + b.id);
+        const val = Math.max(0, el ? (parseFloat(el.value) || 0) : (parseFloat(b.manualDtiIncome) || 0));
+        totalIncome += val;
+        bLines += `  • ${b.name.trim() || 'Borrower'}: ${fmt(val)}/mo\n`;
+      });
+      if (otherInc > 0) bLines += `  • Other Qualifying Income: ${fmt(otherInc)}/mo\n`;
+
+      const totalHousing = getVal('hPI') + getVal('hTax') + getVal('hIns') + getVal('hMI') + getVal('hHOA') + getVal('hOther');
+      const totalDebts = debts.reduce((s, d) => s + d.amount, 0);
+      const totalOblig = totalHousing + totalDebts;
+      const front = totalIncome > 0 ? ((totalHousing / totalIncome) * 100).toFixed(2) : '0.00';
+      const back = totalIncome > 0 ? ((totalOblig / totalIncome) * 100).toFixed(2) : '0.00';
+
+      let text = `DTI CALCULATION SUMMARY (${PROGRAMS[activeProgram].name})\n--------------------------------------------------\n`;
+      text += `Gross Monthly Income:      ${fmt(totalIncome)}\n${bLines}`;
+      text += `Proposed Housing (PITIA):  ${fmt(totalHousing)}\nTotal Monthly Debts:       ${fmt(totalDebts)}\n`;
+      if (debts.length > 0) debts.forEach(d => text += `  • [${d.cat}] ${d.label}: ${fmt(d.amount)}/mo\n`);
+      text += `Total Monthly Obligations: ${fmt(totalOblig)}\n--------------------------------------------------\nFRONT-END DTI: ${front}%\nBACK-END DTI:  ${back}%\n`;
+      copyText(text, 'DTI summary copied to clipboard!');
+    }
+
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Could not copy summary.'); }
+      document.body.removeChild(ta);
+    }
+
+    function printCurrentView(mode) {
+      document.body.classList.remove('print-income-only', 'print-dti-only');
+      document.body.classList.add(mode === 'income' ? 'print-income-only' : 'print-dti-only');
+      document.getElementById('printTitle').textContent = mode === 'income' ? 'Qualifying Income Summary' : 'DTI Calculation Summary';
+      document.getElementById('printModeSubtitle').textContent = 'Program: ' + PROGRAMS[activeProgram].name;
+      document.getElementById('printDate').textContent = 'Generated: ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      window.print();
+    }
+
+    // Initialize
+    checkSession();
+    renderBorrowers();
+    renderIncomeSummary();
+    renderDTIBorrowerInputs();
+    calcW2();
+    calcVariable();
+    calcSE();
+    calcOther();
+    calcRental();
+    recalcDTI();
+  </script>
+</body>
+</html>
