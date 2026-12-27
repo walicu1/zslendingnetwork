@@ -17,7 +17,7 @@ Official static website for **ZS Lending Network** (https://zslendingnetwork.com
 - `flyer/` – Flyer page
 - `linkedin/` – LinkedIn link/redirect page
 - `specialty/` – Specialty programs page
-- `tool/` – Utility/tool page *(update with specific description if needed)*
+- `tool/` – Internal MLO Worksheet for Income & DTI Calculation
 
 ### Key Root Files & Media
 - `index.html` – Main landing page
