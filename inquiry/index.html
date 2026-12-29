@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Mortgage Inquiry | ZS Lending Network</title>
+  <meta name="description" content="Submit a quick mortgage inquiry to Md Wali Ullah (NMLS #2519090) at ZS Lending Network. Serving all of New Jersey." />
+  <link rel="icon" type="image/png" href="../ZS_LENDING_icon_transparent_square.png" />
+  <style>
+    :root {
+      --brand-blue-dark: #082449;
+      --brand-blue: #0D3B75;
+      --brand-green-dark: #0D5C25;
+      --brand-green: #168A38;
+      --bg: #F7F9FC;
+      --text-main: #182230;
+      --text-muted: #4A5568;
+      --border: #DCE4EE;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--brand-blue-dark);
+      background-image:
+        linear-gradient(115deg, rgba(6, 26, 54, 0.50) 0%, rgba(11, 48, 96, 0.42) 56%, rgba(11, 74, 34, 0.46) 100%),
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85");
+      background-size: cover;
+      background-position: center 45%;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      border-top: 5px solid var(--brand-green);
+      width: 100%;
+      max-width: 500px;
+      padding: 32px 28px 28px;
+      box-shadow: 0 24px 60px rgba(4, 15, 34, 0.45);
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      text-decoration: none;
+    }
+
+    .brand-header img {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .wm-blue { color: var(--brand-blue-dark); }
+    .wm-green { color: var(--brand-green); }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--brand-blue-dark);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .qi-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qi-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .qi-row-2 { grid-template-columns: 1fr; }
+      .card { padding: 26px 20px 22px; }
+    }
+
+    .qi-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      margin-bottom: 4px;
+    }
+
+    .qi-field input,
+    .qi-field select,
+    .qi-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: var(--bg);
+    }
+
+    .qi-field input:focus,
+    .qi-field select:focus,
+    .qi-field textarea:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+      background: #FFFFFF;
+    }
+
+    .qi-submit-btn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-green) 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .qi-submit-btn:hover { opacity: 0.94; }
+    .qi-submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .qi-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .qi-success {
+      display: none;
+      text-align: center;
+      padding: 20px 8px;
+    }
+
+    .qi-success h2 {
+      color: var(--brand-green-dark);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--brand-blue);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .footer-compliance {
+      margin-top: 18px;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.92);
+      text-align: center;
+      max-width: 500px;
+      line-height: 1.5;
+      text-shadow: 0 2px 8px rgba(4, 18, 38, 0.75);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <a href="https://zslendingnetwork.com" class="brand-header" aria-label="Back to ZS Lending Network Home">
+      <img src="../ZS_LENDING_icon_transparent_square.png" alt="ZS Lending Network Logo" />
+      <div>
+        <div class="brand-wordmark"><span class="wm-blue">ZS Lending</span> <span class="wm-green">Network</span></div>
+        <span class="brand-sub">Powered by NEXA Mortgage, LLC (NMLS #1660690)</span>
+      </div>
+    </a>
+
+    <div id="qiFormWrap">
+      <h1>Quick Mortgage Inquiry</h1>
+      <p class="sub">Share a few basic details and Md Wali Ullah will reach out shortly.</p>
+
+      <form id="qiForm" class="qi-form" onsubmit="submitQuickInquiry(event)">
+        <div class="qi-field">
+          <label for="qiName">Full Name *</label>
+          <input id="qiName" name="name" type="text" required placeholder="Your name" />
+        </div>
+
+        <div class="qi-row-2">
+          <div class="qi-field">
+            <label for="qiPhone">Phone *</label>
+            <input id="qiPhone" name="phone" type="tel" required placeholder="(609) 555-0123" />
+          </div>
+          <div class="qi-field">
+            <label for="qiEmail">Email *</label>
+            <input id="qiEmail" name="email" type="email" required placeholder="you@email.com" />
+          </div>
+        </div>
+
+        <div class="qi-row-2">
+          <div class="qi-field">
+            <label for="qiGoal">Loan Goal</label>
+            <select id="qiGoal" name="loanGoal">
+              <option value="Purchase">Home Purchase</option>
+              <option value="Refinance">Refinance</option>
+              <option value="HELOC">HELOC / Home Equity</option>
+              <option value="DSCR">DSCR Investor Loan</option>
+              <option value="General Question">General Question</option>
+            </select>
+          </div>
+          <div class="qi-field">
+            <label for="qiState">State</label>
+            <input id="qiState" name="state" type="text" value="NJ" maxlength="2" />
+          </div>
+        </div>
+
+        <div class="qi-field">
+          <label for="qiNotes">Brief Note (Optional)</label>
+          <textarea id="qiNotes" name="notes" rows="3" placeholder="Target timeframe, est. price, or question..."></textarea>
+        </div>
+
+        <input type="hidden" name="source" id="qiSource" value="zslendingnetwork.com/inquiry" />
+        <button type="submit" id="qiSubmitBtn" class="qi-submit-btn">Send Inquiry &rarr;</button>
+        <p class="qi-note">Please do not include SSNs, dates of birth, or financial account numbers. Not a commitment to lend.</p>
+      </form>
+
+      <div style="text-align: center;">
+        <a href="https://zslendingnetwork.com" class="back-link">&larr; Back to zslendingnetwork.com</a>
+      </div>
+    </div>
+
+    <div id="qiSuccess" class="qi-success">
+      <h2>Inquiry Received!</h2>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px;">
+        Thank you for reaching out. I will review your message and follow up shortly.
+      </p>
+      <a href="https://zslendingnetwork.com" class="qi-submit-btn" style="display:inline-block;text-decoration:none;">
+        Visit ZS Lending Network
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer-compliance">
+    <strong>Md Wali Ullah</strong> &bull; Mortgage Loan Originator &bull; NMLS #2519090<br />
+    ZS Lending Network &bull; Powered by NEXA Mortgage, LLC (NMLS #1660690)<br />
+    Equal Housing Lender &bull; Equal Housing Opportunity
+  </footer>
+
+  <script>
+    const LEAD_SCRIPT_URL = 'https://script.google.com/a/macros/zslendingnetwork.com/s/AKfycbwm4M97eQLwNZlDcD2-YrvbPw7Ylul2Do5ycRlsfnClrhMj8dde4p87yHL93-bRDpf6Ww/exec';
+
+    const DETECTED_SOURCE = (function () {
+      const params = new URLSearchParams(window.location.search);
+      const src = params.get('source') || params.get('utm_source');
+      if (src) return src.trim();
+      return 'zslendingnetwork.com/inquiry';
+    })();
+
+    function applyDetectedSource() {
+      const sourceInput = document.getElementById('qiSource');
+      if (sourceInput) {
+        sourceInput.value = DETECTED_SOURCE;
+      }
+    }
+
+    applyDetectedSource();
+
+    async function submitQuickInquiry(e) {
+      e.preventDefault();
+      var form = document.getElementById('qiForm');
+      var btn = document.getElementById('qiSubmitBtn');
+      applyDetectedSource();
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        await fetch(LEAD_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new FormData(form)
+        });
+        form.reset();
+        applyDetectedSource();
+        document.getElementById('qiFormWrap').style.display = 'none';
+        document.getElementById('qiSuccess').style.display = 'block';
+      } catch (err) {
+        alert('Could not send inquiry. Please call or email directly.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Inquiry →';
+      }
+    }
+  </script>
+</body>
+</html>
