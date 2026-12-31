@@ -17,7 +17,7 @@ Official static website for **ZS Lending Network** (https://zslendingnetwork.com
 - `flyer/` – Flyer page
 - `linkedin/` – LinkedIn link/redirect page
 - `specialty/` – Specialty programs page
-- `tool/` – MLO Worksheet link/redirect page
+- `portal/` – MLO portal link/redirect page
 - `inquiry/` – Quick Inquiry submission/CRM page
 
 ### Key Root Files & Media
