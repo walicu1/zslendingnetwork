@@ -2281,25 +2281,25 @@
     }
   /* Rates & News Live Scrolling Ticker */
     .news-ticker-wrap {
-      margin-top: 22px;
+      margin-top: 18px;
       display: flex;
       align-items: center;
       background-color: #082449;
       border-radius: 10px;
       overflow: hidden;
-      border: 1px solid rgba(34, 168, 71, 0.35);
-      box-shadow: 0 4px 12px rgba(8, 36, 73, 0.12);
+      border: 1.5px solid rgba(34, 168, 71, 0.45);
+      box-shadow: 0 6px 16px rgba(8, 36, 73, 0.16);
     }
 
     .news-ticker-label {
       flex-shrink: 0;
       background: linear-gradient(135deg, #168A38 0%, #22A847 100%);
       color: #FFFFFF;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 11px 14px;
+      padding: 13px 16px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -2307,24 +2307,11 @@
       white-space: nowrap;
     }
 
-    .news-ticker-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #FFFFFF;
-      animation: tickerPulse 1.6s ease-in-out infinite;
-    }
-
-    @keyframes tickerPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
     .news-ticker-viewport {
       flex: 1;
       overflow: hidden;
       white-space: nowrap;
-      padding: 10px 0;
+      padding: 12px 0;
     }
 
     .news-ticker-track {
@@ -2332,7 +2319,7 @@
       align-items: center;
       gap: 36px;
       padding-left: 16px;
-      animation: tickerScroll 48s linear infinite;
+      animation: tickerScroll 90s linear infinite;
       will-change: transform;
     }
 
@@ -2667,9 +2654,9 @@
         <p class="rates-disclosure">
           <strong>Disclosure:</strong> Rates shown above reflect national average mortgage market indices provided by Optimal Blue (OBMMI&trade;) for informational purposes only. They do not represent an advertised rate, APR, offer of credit, or commitment to lend by ZS Lending Network or NEXA Mortgage, LLC (NMLS #1660690). Actual rates, APRs, and terms vary based on credit score, loan-to-value, property type, occupancy, and underwriting approval.
         </p>
-        <button type="button" onclick="openCalcInquiry('Purchase')" class="btn-green-solid" style="display: inline-block; border: none; cursor: pointer; font-family: inherit;">
-        Get Your Personalized NJ Rate Quote &rarr;
-       </button>
+        <button type="button" onclick="openCalcInquiry('Purchase')" class="btn-green-solid" style="display: inline-block; border: none; cursor: pointer; font-family: inherit; padding: 9px 18px; font-size: 0.84rem;">
+          Get Your Personalized NJ Rate Quote &rarr;
+        </button>
        <!-- Automated Live Mortgage News Ticker -->
         <div class="news-ticker-wrap" aria-label="Latest Mortgage News">
           <div class="news-ticker-label">
