@@ -19,6 +19,7 @@ Official static website for **ZS Lending Network** (https://zslendingnetwork.com
 - `specialty/` – Specialty programs page
 - `portal/` – MLO portal link/redirect page
 - `inquiry/` – Quick Inquiry submission/CRM page
+- manifest.json – Web app manifest configuration (name, icons, theme, and display settings for mobile/PWA install)
 
 ### Key Root Files & Media
 - `index.html` – Main landing page
