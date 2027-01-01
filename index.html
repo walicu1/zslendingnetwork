@@ -2279,6 +2279,103 @@
       font-size: 1.15rem;
       margin-bottom: 6px;
     }
+  /* Rates & News Live Scrolling Ticker */
+    .news-ticker-wrap {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      background-color: #082449;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 168, 71, 0.35);
+      box-shadow: 0 4px 12px rgba(8, 36, 73, 0.12);
+    }
+
+    .news-ticker-label {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #168A38 0%, #22A847 100%);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 11px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    .news-ticker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      animation: tickerPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes tickerPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .news-ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+    }
+
+    .news-ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+      padding-left: 16px;
+      animation: tickerScroll 48s linear infinite;
+      will-change: transform;
+    }
+
+    .news-ticker-wrap:hover .news-ticker-track,
+    .news-ticker-wrap:active .news-ticker-track {
+      animation-play-state: paused;
+    }
+
+    .news-ticker-item {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s ease;
+    }
+
+    .news-ticker-item:hover {
+      color: #86EFAC;
+      text-decoration: underline;
+    }
+
+    .news-ticker-sep {
+      color: #22A847;
+      font-weight: 800;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 640px) {
+      .news-ticker-label {
+        font-size: 0.65rem;
+        padding: 10px 10px;
+      }
+      .news-ticker-item {
+        font-size: 0.78rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2304,7 +2401,7 @@
         <a href="#your-journey">Your Journey</a>
         <a href="#loan-options">Loan Options</a>
         <a href="#process">Process &amp; Docs</a>
-        <a href="#market-rates">Current Rates</a>
+        <a href="#market-rates">Rates &amp; News</a>
         <a href="#calculator">Calculators</a>
         <a href="#about">About</a>
         <div class="nav-cta-group">
@@ -2316,7 +2413,7 @@
     </div>
     <!-- Mobile-Only Quick-Jump Sticky Bar -->
     <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
-      <a href="#market-rates">Current Rates</a>
+      <a href="#market-rates">Rates &amp; News</a>
       <a href="#calculator">Calculators</a>
       <a href="#about">Loan Officer</a>
       <button type="button" class="mqn-inquiry" onclick="openQuickInquiry()">Inquiry</button>
@@ -2558,7 +2655,7 @@
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Daily Market Indices</span>
-        <h2 class="section-title">Current National Mortgage Rates</h2>
+        <h2 class="section-title">Rates &amp; Mortgage News</h2>
         <p class="section-sub">Review daily national average benchmarks below, and get your personalized rate quote today.</p>
       </div>
 
@@ -2572,7 +2669,19 @@
         </p>
         <button type="button" onclick="openCalcInquiry('Purchase')" class="btn-green-solid" style="display: inline-block; border: none; cursor: pointer; font-family: inherit;">
         Get Your Personalized NJ Rate Quote &rarr;
-        </button>
+       </button>
+       <!-- Automated Live Mortgage News Ticker -->
+        <div class="news-ticker-wrap" aria-label="Latest Mortgage News">
+          <div class="news-ticker-label">
+            <span class="news-ticker-dot"></span>
+            Market News
+          </div>
+          <div class="news-ticker-viewport">
+            <div class="news-ticker-track" id="mortgageNewsTrack">
+              <span class="news-ticker-item">Loading latest mortgage market headlines...</span>
+            </div>
+          </div>
+        </div> 
       </div>
     </div>
   </section>
@@ -3832,6 +3941,65 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeQuickInquiry();
     });
+  </script>
+  <script>
+    (function loadMortgageNewsTicker() {
+      const track = document.getElementById('mortgageNewsTrack');
+      if (!track) return;
+
+      const RSS_FEED_URL = 'https://www.mortgagenewsdaily.com/rss/mnd';
+      const API_URL = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(RSS_FEED_URL);
+
+      const FALLBACK_ITEMS = [
+        { title: 'Questions on how today’s rate movement affects your NJ pre-approval? Tap Get Your Personalized NJ Rate Quote above.', link: '#market-rates', isInternal: true },
+        { title: 'Explore Conventional, FHA, VA, HELOC, and DSCR options tailored for New Jersey buyers and investors.', link: '#loan-options', isInternal: true },
+        { title: 'Check your exact monthly payment, affordability, and rent-vs-buy numbers in our interactive calculators.', link: '#calculator', isInternal: true }
+      ];
+
+      function escapeTickerHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderTicker(items) {
+        if (!items || !items.length) return;
+        const singlePass = items.map(function (item) {
+          const target = item.isInternal ? '' : ' target="_blank" rel="noopener noreferrer"';
+          return '<a class="news-ticker-item" href="' + escapeTickerHtml(item.link) + '"' + target + '>' +
+                   '<span class="news-ticker-sep">&#9670;</span>' +
+                   '<span>' + escapeTickerHtml(item.title) + '</span>' +
+                 '</a>';
+        }).join('');
+
+        // Duplicate once for a seamless infinite loop
+        track.innerHTML = singlePass + singlePass;
+      }
+
+      fetch(API_URL)
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+            const headlines = data.items.slice(0, 8).map(function (it) {
+              return {
+                title: it.title,
+                link: it.link,
+                isInternal: false
+              };
+            });
+            // Mix in one internal CTA so visitors always have a path back to you
+            headlines.push(FALLBACK_ITEMS[0]);
+            renderTicker(headlines);
+          } else {
+            renderTicker(FALLBACK_ITEMS);
+          }
+        })
+        .catch(function () {
+          renderTicker(FALLBACK_ITEMS);
+        });
+    })();
   </script>
 </body>
 </html>
