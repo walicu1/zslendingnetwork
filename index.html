@@ -2664,9 +2664,9 @@
                 </div>
               </div>
 
-              <a href="/apply/" target="_blank" rel="noopener noreferrer" class="calc-cta-btn">
+              <button type="button" class="calc-cta-btn" style="border:none; cursor:pointer; font-family:inherit;" onclick="openCalcInquiry('Purchase')">
                 Get Personalized Rate &amp; Pre-Approval &rarr;
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -2762,9 +2762,9 @@
                 </div>
               </div>
 
-              <a href="/apply/" target="_blank" rel="noopener noreferrer" class="calc-cta-btn">
+              <button type="button" class="calc-cta-btn" style="border:none; cursor:pointer; font-family:inherit;" onclick="openCalcInquiry('Purchase')">
                 Check Exact Buying Power &rarr;
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -2820,9 +2820,9 @@
                 </div>
               </div>
 
-              <a href="/apply/" target="_blank" rel="noopener noreferrer" class="calc-cta-btn">
+              <button type="button" class="calc-cta-btn" style="border:none; cursor:pointer; font-family:inherit;" onclick="openCalcInquiry('Refinance')">
                 Request Custom Refinance Review &rarr;
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -2888,9 +2888,9 @@
                 </div>
               </div>
 
-              <a href="/apply/" target="_blank" rel="noopener noreferrer" class="calc-cta-btn">
+              <button type="button" class="calc-cta-btn" style="border:none; cursor:pointer; font-family:inherit;" onclick="openCalcInquiry('DSCR')">
                 Submit DSCR Investor Scenario &rarr;
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -2998,9 +2998,9 @@
                 </div>
               </div>
 
-              <a href="/apply/" target="_blank" rel="noopener noreferrer" class="calc-cta-btn">
+              <button type="button" class="calc-cta-btn" style="border:none; cursor:pointer; font-family:inherit;" onclick="openCalcInquiry('Purchase')">
                 Get Personalized Rate &amp; Pre-Approval &rarr;
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -3761,6 +3761,14 @@
       document.getElementById('qiModal').classList.remove('open');
     }
 
+    function openCalcInquiry(goal) {
+      openQuickInquiry();
+      var goalSelect = document.getElementById('qiGoal');
+      if (goalSelect && goal) {
+        goalSelect.value = goal;
+      }
+    }
+    
     async function submitQuickInquiry(e) {
       e.preventDefault();
       var form = document.getElementById('qiForm');
