@@ -3937,8 +3937,7 @@
       const track = document.getElementById('mortgageNewsTrack');
       if (!track) return;
 
-      const RSS_FEED_URL = 'https://news.google.com/rss/search?q=mortgage+rates+housing+market&hl=en-US&gl=US&ceid=US:en';
-      const API_URL = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(RSS_FEED_URL);
+      const API_URL = 'https://script.google.com/macros/s/AKfycbyuVEoMImk1ZV0wsii1MInarqgB04jfubFqQERpAV7zOtX66X9Ay4wgLQTdmiarddhFCQ/exec';
 
       const FALLBACK_ITEMS = [
         { title: 'Questions on how today’s rate movement affects your NJ pre-approval? Tap Get Your Personalized NJ Rate Quote above.', link: '#market-rates', isInternal: true },
