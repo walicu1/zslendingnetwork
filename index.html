@@ -2091,15 +2091,20 @@
     .quick-inquiry-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
+      height: 38px;
+      padding: 0 18px;
       background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-green) 100%);
       color: #ffffff;
       border: none;
       font-family: inherit;
       font-weight: 700;
       font-size: 0.86rem;
-      padding: 8px 16px;
+      line-height: 1;
       border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(13, 59, 117, 0.22);
       transition: transform 0.15s ease, opacity 0.15s ease;
@@ -3094,7 +3099,8 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
                 Inquiry
               </button>
-              <a href="/apply/" target="_blank" rel="noopener noreferrer" class="quick-inquiry-btn" style="text-decoration: none;">
+              <a href="/apply/" target="_blank" rel="noopener noreferrer" class="quick-inquiry-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 7V3.5L18.5 9H13zm-2 5h6v1.5h-6V14zm0 3h6v1.5h-6V17zm-3-3h2v2H8v-2z"/></svg>
                 Apply Now
               </a>
             </div>
